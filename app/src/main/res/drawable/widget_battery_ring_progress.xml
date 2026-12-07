@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Progress ring of the battery widget. The sweep follows the drawable level (0..10000), which the widget
+    sets through ImageView.setImageLevel; the colour comes from ImageView.setColorFilter.
+    Rotated by 270 degrees so the sweep starts at 12 o'clock.
+-->
+<rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromDegrees="270"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:toDegrees="270">
+    <shape
+        android:innerRadiusRatio="2.6"
+        android:shape="ring"
+        android:thicknessRatio="10"
+        android:useLevel="true">
+        <solid android:color="@android:color/white" />
+        <size
+            android:width="96dp"
+            android:height="96dp" />
+    </shape>
+</rotate>

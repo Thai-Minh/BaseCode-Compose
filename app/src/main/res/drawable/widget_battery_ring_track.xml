@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full background ring of the battery widget. Outer radius = 1/2.6 + 1/10 of the width, so the ring fits its bounds. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:innerRadiusRatio="2.6"
+    android:shape="ring"
+    android:thicknessRatio="10"
+    android:useLevel="false">
+    <solid android:color="#33808080" />
+    <size
+        android:width="96dp"
+        android:height="96dp" />
+</shape>

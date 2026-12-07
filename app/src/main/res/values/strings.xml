@@ -65,4 +65,175 @@
     <string name="system_default_language">Device language</string>
     <string name="system_default_language_header">System Default Language</string>
 
+    <!--Widget gallery-->
+    <string name="widget_categories_title">Widgets</string>
+    <string name="widget_category_battery">Battery</string>
+    <string name="widget_category_world_clock">World Clock</string>
+    <string name="widget_category_music_player">Music Player</string>
+    <string name="widget_category_schedule">Schedule</string>
+    <string name="widget_category_tasks_reminders">Tasks &amp; Reminders</string>
+    <string name="widget_category_screen_time">Screen Time</string>
+    <string name="widget_category_daily_information">Daily Information</string>
+    <string name="widget_category_weather">Weather</string>
+    <string name="widget_coming_soon">Coming soon</string>
+    <string name="widget_navigate_back">Back</string>
+    <string name="widget_detail_choose_size">Choose a widget size</string>
+    <string name="widget_detail_add_to_home">Add to Home screen</string>
+    <string name="widget_size_dimension">%1$d × %2$d</string>
+    <string name="widget_size_small">Small</string>
+    <string name="widget_size_medium">Medium</string>
+    <string name="widget_size_large">Large</string>
+    <string name="widget_pin_success">Widget added to your Home screen</string>
+    <string name="widget_pin_manual_title">Add the widget manually</string>
+    <string name="widget_pin_manual_message">Your launcher can\'t add widgets from apps. Touch and hold an empty area of your Home screen, tap Widgets, find %1$s, then drag the %2$s widget onto your Home screen.</string>
+    <string name="widget_ok">OK</string>
+
+    <!--Battery widget-->
+    <string name="widget_battery_description">Battery level and charging status</string>
+    <string name="widget_battery_level">%1$d%%</string>
+    <string name="widget_battery_value_unknown">--</string>
+    <string name="widget_battery_status_charging">Charging</string>
+    <string name="widget_battery_status_full">Fully charged</string>
+    <string name="widget_battery_status_not_charging">Not charging</string>
+    <string name="widget_battery_status_discharging">On battery</string>
+    <string name="widget_battery_status_unknown">Unknown</string>
+    <string name="widget_battery_full_in_hours">Full in %1$dh %2$02dm</string>
+    <string name="widget_battery_full_in_minutes">Full in %1$d min</string>
+    <string name="widget_battery_source_none">Unplugged</string>
+    <string name="widget_battery_source_ac">AC charger</string>
+    <string name="widget_battery_source_usb">USB</string>
+    <string name="widget_battery_source_wireless">Wireless</string>
+    <string name="widget_battery_source_dock">Dock</string>
+    <string name="widget_battery_health_good">Good</string>
+    <string name="widget_battery_health_overheat">Overheat</string>
+    <string name="widget_battery_health_dead">Dead</string>
+    <string name="widget_battery_health_over_voltage">Over voltage</string>
+    <string name="widget_battery_health_failure">Failure</string>
+    <string name="widget_battery_health_cold">Cold</string>
+    <string name="widget_battery_health_unknown">Unknown</string>
+    <string name="widget_battery_temperature">Temperature</string>
+    <string name="widget_battery_voltage">Voltage</string>
+    <string name="widget_battery_health">Health</string>
+    <string name="widget_battery_source">Power source</string>
+    <string name="widget_battery_temperature_value">%1$.1f°C</string>
+    <string name="widget_battery_voltage_value">%1$.2f V</string>
+    <string name="widget_battery_voltage_value_whole">%1$d V</string>
+    <string name="widget_battery_updated_at">Updated %1$s</string>
+    <string name="widget_battery_content_description">Battery %1$s, %2$s. Tap to refresh.</string>
+
+    <!--Music player widget-->
+    <string name="widget_music_description">Now playing and playback controls</string>
+    <string name="widget_music_access_needed">Allow notification access</string>
+    <string name="widget_music_access_hint">Tap to show what\'s playing</string>
+    <string name="widget_music_nothing_playing">Nothing playing</string>
+    <string name="widget_music_nothing_playing_hint">Play music in any app</string>
+    <string name="widget_music_unknown_title">Unknown title</string>
+    <string name="widget_music_play">Play</string>
+    <string name="widget_music_pause">Pause</string>
+    <string name="widget_music_next">Next</string>
+    <string name="widget_music_previous">Previous</string>
+
+    <!--World clock widget-->
+    <string name="widget_world_clock_description">Time in cities around the world</string>
+    <string name="widget_clock_utc">UTC%1$s</string>
+    <string name="widget_clock_same_time">Same time</string>
+    <string name="widget_clock_diff_hours">%1$s%2$dh</string>
+    <string name="widget_clock_diff_minutes">%1$s%2$dm</string>
+    <string name="widget_clock_diff_hours_minutes">%1$s%2$dh %3$02dm</string>
+    <string name="widget_clock_no_cities">No cities yet</string>
+    <string name="widget_clock_no_cities_hint">Add cities in the app</string>
+    <string name="widget_clock_cities_title">Cities</string>
+    <string name="widget_clock_cities_hint">All World Clock widgets show these cities, in this order.</string>
+    <string name="widget_clock_edit_cities">Edit cities</string>
+    <string name="widget_clock_cities_screen_title">World clock cities</string>
+    <string name="widget_clock_selected">Your cities (%1$d/%2$d)</string>
+    <string name="widget_clock_search_hint">Search city or country</string>
+    <string name="widget_clock_remove">Remove %1$s</string>
+    <string name="widget_clock_add">Add %1$s</string>
+    <string name="widget_clock_limit">You can add up to %1$d cities</string>
+    <string name="widget_clock_no_results">No matching city</string>
+
+    <!--Screen time widget-->
+    <string name="widget_screen_time_description">Today\'s screen time, goal and most used apps</string>
+    <string name="widget_screen_time_access_needed">Allow usage access</string>
+    <string name="widget_screen_time_access_hint">Tap to show your screen time</string>
+    <string name="widget_screen_time_no_usage">No app usage yet today</string>
+    <string name="widget_screen_time_of_goal">of %1$s goal</string>
+    <string name="widget_screen_time_over_goal">%1$s over goal</string>
+    <string name="widget_screen_time_less_than_minute">&lt;1m</string>
+    <string name="widget_screen_time_minutes">%1$dm</string>
+    <string name="widget_screen_time_hours">%1$dh</string>
+    <string name="widget_screen_time_hours_minutes">%1$dh %2$dm</string>
+    <string name="widget_screen_time_goal_title">Daily goal</string>
+    <string name="widget_screen_time_goal_hint">Shared by all Screen Time widgets. The ring turns orange near the goal and red past it.</string>
+    <string name="widget_access_usage_title">Usage access needed</string>
+    <string name="widget_access_usage_message">To show how long you use your phone and your most used apps, %1$s needs usage access. The data stays on your device.</string>
+
+    <!--Weather widget-->
+    <string name="widget_weather_description">Current weather, hourly and weekly forecast, air quality</string>
+    <string name="weather_clear">Clear</string>
+    <string name="weather_mainly_clear">Mainly clear</string>
+    <string name="weather_partly_cloudy">Partly cloudy</string>
+    <string name="weather_overcast">Cloudy</string>
+    <string name="weather_fog">Fog</string>
+    <string name="weather_drizzle">Drizzle</string>
+    <string name="weather_rain">Rain</string>
+    <string name="weather_freezing_rain">Freezing rain</string>
+    <string name="weather_snow">Snow</string>
+    <string name="weather_showers">Showers</string>
+    <string name="weather_thunderstorm">Thunderstorm</string>
+    <string name="weather_high_low">H %1$s · L %2$s</string>
+    <string name="weather_now">Now</string>
+    <string name="weather_today">Today</string>
+    <string name="weather_loading">Loading weather…</string>
+    <string name="weather_no_location">Choose a location</string>
+    <string name="weather_no_location_hint">Tap to open the app</string>
+    <string name="weather_load_failed">Couldn\'t load the weather</string>
+    <string name="weather_tap_to_retry">Tap to try again</string>
+    <string name="aqi_value">AQI %1$d · %2$s</string>
+    <string name="aqi_good">Good</string>
+    <string name="aqi_moderate">Moderate</string>
+    <string name="aqi_sensitive">Unhealthy for sensitive groups</string>
+    <string name="aqi_unhealthy">Unhealthy</string>
+    <string name="aqi_very_unhealthy">Very unhealthy</string>
+    <string name="aqi_hazardous">Hazardous</string>
+    <string name="weather_location_title">Location</string>
+    <string name="weather_location_hint">All Weather widgets show this place.</string>
+    <string name="weather_location_none">No location yet</string>
+    <string name="weather_use_my_location">Use my location</string>
+    <string name="weather_search_city">Search city</string>
+    <string name="weather_my_location">My location</string>
+    <string name="weather_location_unavailable">Couldn\'t get your location. Try searching for a city.</string>
+    <string name="weather_location_permission_denied">Location permission denied. You can search for a city instead.</string>
+    <string name="weather_search_screen_title">Weather location</string>
+    <string name="weather_search_hint">Search city</string>
+    <string name="weather_search_failed">Search failed. Check your connection.</string>
+    <string name="weather_search_no_results">No matching place</string>
+
+    <!--Schedule widget-->
+    <string name="widget_schedule_description">Next event, today\'s agenda and your week</string>
+    <string name="schedule_next">NEXT</string>
+    <string name="schedule_now">NOW</string>
+    <string name="schedule_until">Until %1$s</string>
+    <string name="schedule_all_day">All day</string>
+    <string name="schedule_untitled">(No title)</string>
+    <string name="schedule_no_upcoming">No upcoming events this week</string>
+    <string name="schedule_nothing_else_today">Nothing else today</string>
+    <string name="schedule_more_events">+%1$d more</string>
+    <plurals name="schedule_events_today">
+        <item quantity="one">%1$d event today</item>
+        <item quantity="other">%1$d events today</item>
+    </plurals>
+    <string name="schedule_permission_needed">Allow calendar access</string>
+    <string name="schedule_permission_hint">Tap to open the app</string>
+    <string name="schedule_access_title">Calendar access needed</string>
+    <string name="schedule_access_message">To show your events, %1$s reads the calendars synced to this phone (Google, Samsung, Outlook…). Events stay on your device.</string>
+    <string name="schedule_access_button">Allow calendar access</string>
+    <string name="schedule_access_settings_button">Open settings</string>
+
+    <!--Special access needed by some widgets-->
+    <string name="widget_access_notification_title">Notification access needed</string>
+    <string name="widget_access_notification_message">To show the song that\'s playing and control it from your Home screen, %1$s needs notification access. Only media playback info (title, artist, artwork) is used; your notifications are not read or stored.</string>
+    <string name="widget_access_grant">Grant access</string>
+
 </resources>

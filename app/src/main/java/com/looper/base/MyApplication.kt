@@ -15,10 +15,17 @@ import com.looper.base.di.networkModule
 import com.looper.base.di.notificationModule
 import com.looper.base.di.repositoryModule
 import com.looper.base.di.viewModelModule
+import com.looper.base.di.widgetModule
 import com.looper.base.iap.IAPOwner
 import com.looper.base.utils.firebase.FRRemoteConfig
 import com.looper.base.utils.isNetworkAvailable
 import com.looper.base.utils.tracking_event.TrackEvent
+import com.looper.base.widget.battery.BatteryWidgetUpdater
+import com.looper.base.widget.music.MusicWidgetUpdater
+import com.looper.base.widget.schedule.ScheduleWidgetUpdater
+import com.looper.base.widget.screentime.ScreenTimeWidgetUpdater
+import com.looper.base.widget.weather.WeatherWidgetUpdater
+import com.looper.base.widget.worldclock.WorldClockWidgetUpdater
 import com.zenith.adsdk.MediationAd
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -71,6 +78,7 @@ class MyApplication : MultiDexApplication(), DefaultLifecycleObserver {
                 repositoryModule,
                 viewModelModule,
                 notificationModule,
+                widgetModule,
                 iapModule(applicationScope = applicationScope)
             )
         }
@@ -83,6 +91,14 @@ class MyApplication : MultiDexApplication(), DefaultLifecycleObserver {
             remoteAllowsAds = FRRemoteConfig.fetchShowAdsWhenReview,
             isPremium = iapOwner.isPremium,
         )
+
+        // Keeps battery widgets fresh while this process lives (no-op when none is on the Home screen).
+        BatteryWidgetUpdater.onAppCreate(this)
+        MusicWidgetUpdater.onAppCreate(this)
+        WorldClockWidgetUpdater.onAppCreate(this)
+        ScreenTimeWidgetUpdater.onAppCreate(this)
+        WeatherWidgetUpdater.onAppCreate(this)
+        ScheduleWidgetUpdater.onAppCreate(this)
     }
 
     @Synchronized

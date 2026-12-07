@@ -9,6 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.looper.base.base.navigation.child.languageNavGraph
 import com.looper.base.base.navigation.child.splashNavGraph
+import com.looper.base.base.navigation.child.widgetNavGraph
 
 @Composable
 fun MyAppNavGraph(
@@ -21,6 +22,8 @@ fun MyAppNavGraph(
             splashNavGraph(navController = navController)
 
             languageNavGraph(navController = navController)
+
+            widgetNavGraph(navController = navController)
         }
     )
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TextClock colours of the world clock widget; mirror GlanceTheme onSurface / onSurfaceVariant
+     (Material 3 baseline below Android 12, system dynamic colours in values-v31). -->
+<resources>
+    <color name="widget_clock_text_primary">#FF1C1B1F</color>
+    <color name="widget_clock_text_secondary">#FF49454F</color>
+</resources>

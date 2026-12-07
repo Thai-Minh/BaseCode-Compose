@@ -30,6 +30,11 @@ android {
 
         val appName = project.findProperty("appName") ?: "BaseApp"
         base.archivesName = "${appName}_V${versionName}"
+
+        // Open-Meteo endpoints (same for debug and release, so they live here).
+        buildConfigField("String", "WEATHER_BASE_URL", "\"https://api.open-meteo.com/\"")
+        buildConfigField("String", "GEOCODING_BASE_URL", "\"https://geocoding-api.open-meteo.com/\"")
+        buildConfigField("String", "AIR_QUALITY_BASE_URL", "\"https://air-quality-api.open-meteo.com/\"")
     }
 
     signingConfigs {
@@ -168,11 +173,27 @@ dependencies {
     // DataStore
     implementation(libs.datastore.preferences)
 
+    // Home-screen widgets (Glance) + background refresh
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.work.runtime.ktx)
+
     // Lottie Animation
     implementation(libs.lottie.animation)
 
     // Shimmer
     implementation(libs.shimmer)
+
+    // for network
+    implementation(libs.retrofit)
+    implementation(libs.okhttp)
+    implementation(libs.moshi)
+    implementation(libs.converter.moshi)
+    implementation(libs.moshi.kotlin)
+    implementation(libs.logging.interceptor)
+    ksp(libs.moshi.kotlin.codegen)
+
+    // Weather widget: device location ("Use my location")
+    implementation("com.google.android.gms:play-services-location:21.3.0")
 }
 
 configurations.all {

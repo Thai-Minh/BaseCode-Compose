@@ -16,3 +16,17 @@ object OnBoardingInput
 
 @Serializable
 object MainInput
+
+@Serializable
+object WidgetCategoriesInput
+
+@Serializable
+data class WidgetCategoryDetailInput(
+    val categoryKey: String
+)
+
+@Serializable
+object WorldClockCitiesInput
+
+@Serializable
+object WeatherLocationInput
