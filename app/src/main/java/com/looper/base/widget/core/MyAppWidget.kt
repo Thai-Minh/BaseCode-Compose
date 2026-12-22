@@ -3,6 +3,7 @@ package com.looper.base.widget.core
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.glance.GlanceId
 import androidx.glance.GlanceTheme
@@ -29,6 +30,27 @@ abstract class MyAppWidgetDefinition {
 
     /** Loads what the first frame needs, before the composition starts. */
     open suspend fun prepare(context: Context) {}
+
+    /**
+     * Per-widget variant of [prepare], for categories where each placed widget shows its own data
+     * (e.g. the photos of an Image widget). Defaults to [prepare].
+     */
+    open suspend fun prepare(context: Context, glanceId: GlanceId) = prepare(context)
+
+    /**
+     * Called before the launcher's "Add to Home screen" preview is drawn, with the extras given to
+     * [WidgetPinner.requestPin], so the preview can show what the user configured.
+     */
+    open suspend fun preparePreview(context: Context, config: Bundle) {}
+
+    /**
+     * The user confirmed a pin made with [WidgetPinner.requestPin] extras: store them as the
+     * configuration of [appWidgetId]. The widget is redrawn right after.
+     */
+    open suspend fun onPinned(context: Context, appWidgetId: Int, config: Bundle) {}
+
+    /** Widgets removed from the Home screen: drop their per-widget data. */
+    open fun onDeleted(context: Context, appWidgetIds: IntArray) {}
 
     /** The widget UI. Already wrapped in GlanceTheme. */
     @Composable
@@ -61,6 +83,13 @@ abstract class MyAppWidgetDefinition {
      * Don't use Glance's `GlanceAppWidget.updateAll` instead: it finds widgets by class, and every
      * category and size shares [MyAppWidget].
      */
+    /** Redraws one placed widget of this category, with the widget of its own size. */
+    suspend fun updateWidget(context: Context, appWidgetId: Int) {
+        val provider = AppWidgetManager.getInstance(context).getAppWidgetInfo(appWidgetId)?.provider ?: return
+        val size = receivers.entries.firstOrNull { it.value.name == provider.className }?.key ?: return
+        createWidget(size).update(context, GlanceAppWidgetManager(context).getGlanceIdBy(appWidgetId))
+    }
+
     suspend fun updatePlacedWidgets(context: Context) {
         val appWidgetManager = AppWidgetManager.getInstance(context)
         val glanceManager = GlanceAppWidgetManager(context)
@@ -88,7 +117,7 @@ class MyAppWidget(
     override val sizeMode: SizeMode = SizeMode.Responsive(size.breakpoints.toSet())
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        definition.prepare(context)
+        definition.prepare(context, id)
 
         provideContent {
             GlanceTheme {
@@ -114,5 +143,10 @@ abstract class MyAppWidgetReceiver(
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
         definition.onDisabled(context)
+    }
+
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        super.onDeleted(context, appWidgetIds)
+        definition.onDeleted(context, appWidgetIds)
     }
 }

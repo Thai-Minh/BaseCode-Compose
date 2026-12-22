@@ -12,7 +12,8 @@ enum class WidgetCategory(@StringRes val titleRes: Int) {
     TasksReminders(R.string.widget_category_tasks_reminders),
     ScreenTime(R.string.widget_category_screen_time),
     DailyInformation(R.string.widget_category_daily_information),
-    Weather(R.string.widget_category_weather);
+    Weather(R.string.widget_category_weather),
+    Image(R.string.widget_category_image);
 
     companion object {
         fun fromKey(key: String): WidgetCategory? = entries.firstOrNull { it.name == key }

@@ -75,6 +75,7 @@
     <string name="widget_category_screen_time">Screen Time</string>
     <string name="widget_category_daily_information">Daily Information</string>
     <string name="widget_category_weather">Weather</string>
+    <string name="widget_category_image">Image</string>
     <string name="widget_coming_soon">Coming soon</string>
     <string name="widget_navigate_back">Back</string>
     <string name="widget_detail_choose_size">Choose a widget size</string>
@@ -235,5 +236,22 @@
     <string name="widget_access_notification_title">Notification access needed</string>
     <string name="widget_access_notification_message">To show the song that\'s playing and control it from your Home screen, %1$s needs notification access. Only media playback info (title, artist, artwork) is used; your notifications are not read or stored.</string>
     <string name="widget_access_grant">Grant access</string>
+
+    <!--Image widget: editor and crop screens-->
+    <string name="widget_image_description">Your own photos, shown in turn</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="photo_polaroid">Photo Polaroid</string>
+    <string name="install_widgets">Install Widgets</string>
+    <string name="light_mode">Light Mode</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="display_style">Display Style</string>
+    <string name="upload_photos">Upload Photos</string>
+    <string name="refresh_interval">Refresh interval</string>
+    <string name="refresh_interval_minutes">%1$d min</string>
+    <string name="transparency">Transparency</string>
+    <string name="background">Background</string>
+    <string name="choose_background">Choose Background</string>
+    <string name="apply">Apply</string>
+    <string name="cancel">Cancel</string>
 
 </resources>

@@ -28,6 +28,8 @@
     <!-- Schedule widget: read events from the system Calendar Provider (runtime permission). -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
 
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
     <application
         android:name=".MyApplication"
         android:allowBackup="true"
@@ -85,7 +87,7 @@
         </receiver>
 
         <receiver
-            android:name=".widget.battery.BatteryWidgetReceiver4x3"
+            android:name=".widget.battery.BatteryWidgetReceiver4x4"
             android:exported="true"
             android:label="@string/widget_category_battery">
             <intent-filter>
@@ -93,7 +95,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_battery_4x3_info" />
+                android:resource="@xml/widget_battery_4x4_info" />
         </receiver>
 
         <receiver
@@ -121,7 +123,7 @@
         </receiver>
 
         <receiver
-            android:name=".widget.music.MusicWidgetReceiver4x3"
+            android:name=".widget.music.MusicWidgetReceiver4x4"
             android:exported="true"
             android:label="@string/widget_category_music_player">
             <intent-filter>
@@ -129,7 +131,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_music_4x3_info" />
+                android:resource="@xml/widget_music_4x4_info" />
         </receiver>
 
         <receiver
@@ -157,7 +159,7 @@
         </receiver>
 
         <receiver
-            android:name=".widget.worldclock.WorldClockWidgetReceiver4x3"
+            android:name=".widget.worldclock.WorldClockWidgetReceiver4x4"
             android:exported="true"
             android:label="@string/widget_category_world_clock">
             <intent-filter>
@@ -165,7 +167,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_world_clock_4x3_info" />
+                android:resource="@xml/widget_world_clock_4x4_info" />
         </receiver>
 
         <receiver
@@ -193,7 +195,7 @@
         </receiver>
 
         <receiver
-            android:name=".widget.screentime.ScreenTimeWidgetReceiver4x3"
+            android:name=".widget.screentime.ScreenTimeWidgetReceiver4x4"
             android:exported="true"
             android:label="@string/widget_category_screen_time">
             <intent-filter>
@@ -201,7 +203,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_screen_time_4x3_info" />
+                android:resource="@xml/widget_screen_time_4x4_info" />
         </receiver>
 
         <receiver
@@ -229,7 +231,7 @@
         </receiver>
 
         <receiver
-            android:name=".widget.weather.WeatherWidgetReceiver4x3"
+            android:name=".widget.weather.WeatherWidgetReceiver4x4"
             android:exported="true"
             android:label="@string/widget_category_weather">
             <intent-filter>
@@ -237,7 +239,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_weather_4x3_info" />
+                android:resource="@xml/widget_weather_4x4_info" />
         </receiver>
 
         <receiver
@@ -253,7 +255,7 @@
         </receiver>
 
         <receiver
-            android:name=".widget.schedule.ScheduleWidgetReceiver4x3"
+            android:name=".widget.schedule.ScheduleWidgetReceiver4x4"
             android:exported="true"
             android:label="@string/widget_category_schedule">
             <intent-filter>
@@ -261,7 +263,43 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_schedule_4x3_info" />
+                android:resource="@xml/widget_schedule_4x4_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.image.ImageWidgetReceiver2x2"
+            android:exported="true"
+            android:label="@string/widget_category_image">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_image_2x2_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.image.ImageWidgetReceiver4x2"
+            android:exported="true"
+            android:label="@string/widget_category_image">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_image_4x2_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.image.ImageWidgetReceiver4x4"
+            android:exported="true"
+            android:label="@string/widget_category_image">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_image_4x4_info" />
         </receiver>
 
         <!-- Redraws time-dependent widgets (world clock labels, schedule) when the device time zone or
@@ -274,6 +312,11 @@
                 <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
         </receiver>
+
+        <!-- Minute alarm that redraws the World Clock widgets (hands and times don't tick by themselves). -->
+        <receiver
+            android:name=".widget.worldclock.WorldClockMinuteReceiver"
+            android:exported="false" />
 
         <!-- Enabled by the user in "Notification access": grants MediaSessionManager.getActiveSessions
              for the music widget. Notifications themselves are ignored. -->

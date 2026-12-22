@@ -15,7 +15,7 @@ object ScreenTimeWidget : MyAppWidgetDefinition() {
     override val receivers = mapOf(
         WidgetSize.Small to ScreenTimeWidgetReceiver2x2::class.java,
         WidgetSize.Medium to ScreenTimeWidgetReceiver4x2::class.java,
-        WidgetSize.Large to ScreenTimeWidgetReceiver4x3::class.java,
+        WidgetSize.Large to ScreenTimeWidgetReceiver4x4::class.java,
     )
 
     override val requiredAccess = WidgetAccess.UsageStats
@@ -39,4 +39,4 @@ class ScreenTimeWidgetReceiver2x2 : MyAppWidgetReceiver(ScreenTimeWidget, Widget
 
 class ScreenTimeWidgetReceiver4x2 : MyAppWidgetReceiver(ScreenTimeWidget, WidgetSize.Medium)
 
-class ScreenTimeWidgetReceiver4x3 : MyAppWidgetReceiver(ScreenTimeWidget, WidgetSize.Large)
+class ScreenTimeWidgetReceiver4x4 : MyAppWidgetReceiver(ScreenTimeWidget, WidgetSize.Large)

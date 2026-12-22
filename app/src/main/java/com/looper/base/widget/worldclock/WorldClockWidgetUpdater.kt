@@ -1,9 +1,12 @@
 package com.looper.base.widget.worldclock
 
 import android.annotation.SuppressLint
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.glance.GlanceId
@@ -17,10 +20,8 @@ import androidx.work.WorkerParameters
 import com.looper.base.base.storage.updateWorldClockZones
 import com.looper.base.base.storage.worldClockZones
 import com.looper.base.widget.schedule.ScheduleWidgetUpdater
-import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.firstOrNull
@@ -28,9 +29,10 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 
 /**
- * The clocks themselves tick on their own (TextClock). Only the "+2h" labels need a redraw: when the
- * device time zone/time changes ([TimeChangedReceiver]), when cities change, and every 12 hours for
- * daylight-saving switches. The cities are saved in AppDataStore.
+ * Nothing in the World Clock widgets ticks by itself (the hands are a bitmap, the times plain Text), so
+ * every placed widget is redrawn at each minute ([WorldClockMinuteReceiver]), and right away when the
+ * device time zone/time changes ([TimeChangedReceiver]) or the cities change. A 12-hour refresh is the
+ * fallback if the minute alarm chain ever breaks. The cities are saved in AppDataStore.
  */
 object WorldClockWidgetUpdater {
 
@@ -38,6 +40,11 @@ object WorldClockWidgetUpdater {
     const val MAX_CITIES = 4
 
     private const val PERIODIC_WORK_NAME = "world_clock_widget_refresh"
+
+    private const val MINUTE_MILLIS = 60_000L
+
+    // Without exact-alarm access the alarm may come this late; the minute hand then lags as much.
+    private const val MINUTE_TICK_WINDOW_MILLIS = 5_000L
 
     val tick: StateFlow<Long>
         field = MutableStateFlow(0L)
@@ -65,14 +72,19 @@ object WorldClockWidgetUpdater {
 
     fun onAppCreate(context: Context) {
         if (hasWidgets(context)) schedulePeriodicRefresh(context)
+        scheduleMinuteTick(context)
     }
 
-    fun onWidgetEnabled(context: Context) = schedulePeriodicRefresh(context)
+    fun onWidgetEnabled(context: Context) {
+        schedulePeriodicRefresh(context)
+        scheduleMinuteTick(context)
+    }
 
     fun onWidgetDisabled(context: Context) {
         if (!hasWidgets(context)) {
             WorkManager.getInstance(context).cancelUniqueWork(PERIODIC_WORK_NAME)
         }
+        scheduleMinuteTick(context)
     }
 
     suspend fun updateNow(context: Context) {
@@ -81,6 +93,33 @@ object WorldClockWidgetUpdater {
             WorldClockWidget.updatePlacedWidgets(context)
         } catch (e: Exception) {
             Log.w("WorldClockWidgetUpdater", "World clock widget update failed", e)
+        }
+        scheduleMinuteTick(context)
+    }
+
+    /**
+     * Sets the alarm for the next turn of a minute while a World Clock widget is placed, cancels it otherwise.
+     * RTC, not RTC_WAKEUP: nothing is redrawn while the screen is off, and the missed alarm fires as
+     * soon as the device wakes up.
+     */
+    fun scheduleMinuteTick(context: Context) {
+        val appContext = context.applicationContext
+        val alarmManager = appContext.getSystemService(AlarmManager::class.java) ?: return
+        val intent = PendingIntent.getBroadcast(
+            appContext,
+            0,
+            Intent(appContext, WorldClockMinuteReceiver::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        if (!hasWidgets(appContext)) {
+            alarmManager.cancel(intent)
+            return
+        }
+        val nextMinute = (System.currentTimeMillis() / MINUTE_MILLIS + 1) * MINUTE_MILLIS
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
+            alarmManager.setExact(AlarmManager.RTC, nextMinute, intent)
+        } else {
+            alarmManager.setWindow(AlarmManager.RTC, nextMinute, MINUTE_TICK_WINDOW_MILLIS, intent)
         }
     }
 
@@ -126,6 +165,21 @@ class TimeChangedReceiver : BroadcastReceiver() {
             try {
                 if (worldClock) WorldClockWidgetUpdater.updateNow(context)
                 if (schedule) ScheduleWidgetUpdater.refreshNow(context)
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+}
+
+/** Turn of a minute while a World Clock widget is placed: move its hands and times. */
+class WorldClockMinuteReceiver : BroadcastReceiver() {
+
+    override fun onReceive(context: Context, intent: Intent) {
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.Default).launch {
+            try {
+                WorldClockWidgetUpdater.updateNow(context)
             } finally {
                 pending.finish()
             }

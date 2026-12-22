@@ -149,7 +149,7 @@ private fun MediumLayout(state: MusicState, size: DpSize) {
     }
 }
 
-/** 4x3: big artwork + texts, large controls at the bottom. */
+/** 4x4: big artwork + texts, large controls at the bottom. */
 @Composable
 private fun LargeLayout(state: MusicState, size: DpSize) {
     val padding = 16.dp

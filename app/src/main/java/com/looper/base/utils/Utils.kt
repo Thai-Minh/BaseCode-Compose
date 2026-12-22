@@ -59,6 +59,12 @@ fun openGooglePlay(context: Context) {
     }
 }
 
+/** `files/<folderName>`, created if needed. */
+fun Context.getDirectory(folderName: String): java.io.File =
+    java.io.File(filesDir, folderName).also { directory ->
+        check(directory.exists() || directory.mkdirs()) { "Unable to create directory $folderName" }
+    }
+
 fun Context.isNetworkAvailable(): Boolean {
     val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 

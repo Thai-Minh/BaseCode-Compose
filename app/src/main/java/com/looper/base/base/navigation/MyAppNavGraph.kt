@@ -7,6 +7,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import com.looper.base.base.navigation.child.cropImageNavGraph
+import com.looper.base.base.navigation.child.editWidgetNavGraph
 import com.looper.base.base.navigation.child.languageNavGraph
 import com.looper.base.base.navigation.child.splashNavGraph
 import com.looper.base.base.navigation.child.widgetNavGraph
@@ -24,6 +26,10 @@ fun MyAppNavGraph(
             languageNavGraph(navController = navController)
 
             widgetNavGraph(navController = navController)
+
+            editWidgetNavGraph(navController = navController)
+
+            cropImageNavGraph(navController = navController)
         }
     )
 }

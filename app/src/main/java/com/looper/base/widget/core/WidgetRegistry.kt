@@ -3,6 +3,7 @@ package com.looper.base.widget.core
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import com.looper.base.widget.battery.BatteryWidget
+import com.looper.base.widget.image.ImageWidget
 import com.looper.base.widget.music.MusicWidget
 import com.looper.base.widget.schedule.ScheduleWidget
 import com.looper.base.widget.screentime.ScreenTimeWidget
@@ -29,7 +30,10 @@ object WidgetRegistry {
         WidgetCategory.ScreenTime to ScreenTimeWidget,
         WidgetCategory.Weather to WeatherWidget,
         WidgetCategory.Schedule to ScheduleWidget,
+        WidgetCategory.Image to ImageWidget,
     )
+
+    fun definitionFor(category: WidgetCategory): MyAppWidgetDefinition? = definitions[category]
 
     /** Null when the category isn't implemented or has no widget of that size. */
     fun providerFor(category: WidgetCategory, size: WidgetSize): WidgetProvider? =

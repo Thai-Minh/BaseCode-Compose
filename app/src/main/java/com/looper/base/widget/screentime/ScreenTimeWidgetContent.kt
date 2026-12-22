@@ -126,7 +126,7 @@ private fun MediumLayout(state: ScreenTimeState, size: DpSize) {
     }
 }
 
-/** 4x3: ring + totals, weekly chart, most used apps. */
+/** 4x4: ring + totals, weekly chart, most used apps. */
 @Composable
 private fun LargeLayout(state: ScreenTimeState, size: DpSize) {
     val padding = 16.dp

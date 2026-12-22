@@ -14,7 +14,7 @@ object WeatherWidget : MyAppWidgetDefinition() {
     override val receivers = mapOf(
         WidgetSize.Small to WeatherWidgetReceiver2x2::class.java,
         WidgetSize.Medium to WeatherWidgetReceiver4x2::class.java,
-        WidgetSize.Large to WeatherWidgetReceiver4x3::class.java,
+        WidgetSize.Large to WeatherWidgetReceiver4x4::class.java,
     )
 
     override suspend fun prepare(context: Context) = WeatherWidgetUpdater.ensureLoaded()
@@ -34,4 +34,4 @@ class WeatherWidgetReceiver2x2 : MyAppWidgetReceiver(WeatherWidget, WidgetSize.S
 
 class WeatherWidgetReceiver4x2 : MyAppWidgetReceiver(WeatherWidget, WidgetSize.Medium)
 
-class WeatherWidgetReceiver4x3 : MyAppWidgetReceiver(WeatherWidget, WidgetSize.Large)
+class WeatherWidgetReceiver4x4 : MyAppWidgetReceiver(WeatherWidget, WidgetSize.Large)

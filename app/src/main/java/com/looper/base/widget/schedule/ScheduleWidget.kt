@@ -8,12 +8,12 @@ import com.looper.base.widget.core.MyAppWidgetReceiver
 import com.looper.base.widget.core.WidgetSize
 import com.looper.base.widget.core.MyAppWidgetDefinition
 
-/** Schedule widget: only the 4x2 and 4x3 sizes exist (an agenda needs the width). */
+/** Schedule widget: only the 4x2 and 4x4 sizes exist (an agenda needs the width). */
 object ScheduleWidget : MyAppWidgetDefinition() {
 
     override val receivers = mapOf(
         WidgetSize.Medium to ScheduleWidgetReceiver4x2::class.java,
-        WidgetSize.Large to ScheduleWidgetReceiver4x3::class.java,
+        WidgetSize.Large to ScheduleWidgetReceiver4x4::class.java,
     )
 
     override suspend fun prepare(context: Context) {
@@ -33,4 +33,4 @@ object ScheduleWidget : MyAppWidgetDefinition() {
 
 class ScheduleWidgetReceiver4x2 : MyAppWidgetReceiver(ScheduleWidget, WidgetSize.Medium)
 
-class ScheduleWidgetReceiver4x3 : MyAppWidgetReceiver(ScheduleWidget, WidgetSize.Large)
+class ScheduleWidgetReceiver4x4 : MyAppWidgetReceiver(ScheduleWidget, WidgetSize.Large)

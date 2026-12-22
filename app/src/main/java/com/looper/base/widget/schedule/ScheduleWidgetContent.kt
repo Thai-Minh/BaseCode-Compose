@@ -88,7 +88,7 @@ private fun MediumLayout(state: ScheduleState, size: DpSize) {
     }
 }
 
-/** 4x3: header, next event card, today's agenda, then the week. */
+/** 4x4: header, next event card, today's agenda, then the week. */
 @Composable
 private fun LargeLayout(state: ScheduleState, size: DpSize) {
     val context = LocalContext.current

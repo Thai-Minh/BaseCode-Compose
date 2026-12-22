@@ -14,7 +14,7 @@ object BatteryWidget : MyAppWidgetDefinition() {
     override val receivers = mapOf(
         WidgetSize.Small to BatteryWidgetReceiver2x2::class.java,
         WidgetSize.Medium to BatteryWidgetReceiver4x2::class.java,
-        WidgetSize.Large to BatteryWidgetReceiver4x3::class.java,
+        WidgetSize.Large to BatteryWidgetReceiver4x4::class.java,
     )
 
     override suspend fun prepare(context: Context) {
@@ -36,4 +36,4 @@ class BatteryWidgetReceiver2x2 : MyAppWidgetReceiver(BatteryWidget, WidgetSize.S
 
 class BatteryWidgetReceiver4x2 : MyAppWidgetReceiver(BatteryWidget, WidgetSize.Medium)
 
-class BatteryWidgetReceiver4x3 : MyAppWidgetReceiver(BatteryWidget, WidgetSize.Large)
+class BatteryWidgetReceiver4x4 : MyAppWidgetReceiver(BatteryWidget, WidgetSize.Large)

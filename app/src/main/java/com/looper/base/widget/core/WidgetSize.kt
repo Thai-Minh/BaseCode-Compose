@@ -37,9 +37,9 @@ enum class WidgetSize(
     ),
     Large(
         columns = 4,
-        rows = 3,
+        rows = 4,
         nameRes = R.string.widget_size_large,
-        breakpoints = withHeights(width = 250, 180, 210, 240, 270, 300),
+        breakpoints = withHeights(width = 250, 250, 280, 310, 340, 370, 400),
     );
 
     /** Smallest size the widget can have. */

@@ -58,7 +58,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /** Home-screen grid drawn behind each size option (a typical 4-column launcher). */
 private const val GRID_COLUMNS = 4
-private const val GRID_ROWS = 3
+private const val GRID_ROWS = 4
 
 @Composable
 fun WidgetCategoryDetailScreen(

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- World clock widget, 2x2. Clocks tick by themselves (TextClock), so updatePeriodMillis stays 0. -->
+<!-- World clock widget, 2x2. Redrawn every minute by WorldClockMinuteReceiver, so updatePeriodMillis stays 0. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:description="@string/widget_world_clock_description"

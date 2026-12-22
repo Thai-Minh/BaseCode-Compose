@@ -15,10 +15,13 @@ object WorldClockWidget : MyAppWidgetDefinition() {
     override val receivers = mapOf(
         WidgetSize.Small to WorldClockWidgetReceiver2x2::class.java,
         WidgetSize.Medium to WorldClockWidgetReceiver4x2::class.java,
-        WidgetSize.Large to WorldClockWidgetReceiver4x3::class.java,
+        WidgetSize.Large to WorldClockWidgetReceiver4x4::class.java,
     )
 
-    override suspend fun prepare(context: Context) = WorldClockWidgetUpdater.ensureZonesLoaded()
+    override suspend fun prepare(context: Context) {
+        WorldClockWidgetUpdater.ensureZonesLoaded()
+        WorldClockWidgetUpdater.scheduleMinuteTick(context)
+    }
 
     @Composable
     override fun Content(size: WidgetSize) {
@@ -42,4 +45,4 @@ class WorldClockWidgetReceiver2x2 : MyAppWidgetReceiver(WorldClockWidget, Widget
 
 class WorldClockWidgetReceiver4x2 : MyAppWidgetReceiver(WorldClockWidget, WidgetSize.Medium)
 
-class WorldClockWidgetReceiver4x3 : MyAppWidgetReceiver(WorldClockWidget, WidgetSize.Large)
+class WorldClockWidgetReceiver4x4 : MyAppWidgetReceiver(WorldClockWidget, WidgetSize.Large)

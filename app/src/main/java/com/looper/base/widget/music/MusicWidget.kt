@@ -15,7 +15,7 @@ object MusicWidget : MyAppWidgetDefinition() {
     override val receivers = mapOf(
         WidgetSize.Small to MusicWidgetReceiver2x2::class.java,
         WidgetSize.Medium to MusicWidgetReceiver4x2::class.java,
-        WidgetSize.Large to MusicWidgetReceiver4x3::class.java,
+        WidgetSize.Large to MusicWidgetReceiver4x4::class.java,
     )
 
     override val requiredAccess = WidgetAccess.NotificationListener
@@ -37,4 +37,4 @@ class MusicWidgetReceiver2x2 : MyAppWidgetReceiver(MusicWidget, WidgetSize.Small
 
 class MusicWidgetReceiver4x2 : MyAppWidgetReceiver(MusicWidget, WidgetSize.Medium)
 
-class MusicWidgetReceiver4x3 : MyAppWidgetReceiver(MusicWidget, WidgetSize.Large)
+class MusicWidgetReceiver4x4 : MyAppWidgetReceiver(MusicWidget, WidgetSize.Large)

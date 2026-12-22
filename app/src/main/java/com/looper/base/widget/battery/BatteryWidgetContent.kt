@@ -138,7 +138,7 @@ private fun MediumLayout(info: BatteryInfo, size: DpSize) {
     }
 }
 
-/** 4x3: ring + status, then temperature / voltage / health / power source tiles. */
+/** 4x4: ring + status, then temperature / voltage / health / power source tiles. */
 @Composable
 private fun LargeLayout(info: BatteryInfo, size: DpSize) {
     val context = LocalContext.current

@@ -137,7 +137,7 @@ private fun MediumLayout(data: WeatherData) {
     }
 }
 
-/** 4x3: current weather + air quality, the next hours, the coming days. */
+/** 4x4: current weather + air quality, the next hours, the coming days. */
 @Composable
 private fun LargeLayout(data: WeatherData, size: DpSize) {
     val context = LocalContext.current

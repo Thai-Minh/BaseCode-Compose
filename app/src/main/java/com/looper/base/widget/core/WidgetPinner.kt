@@ -1,6 +1,7 @@
 package com.looper.base.widget.core
 
 import android.content.Context
+import android.os.Bundle
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import kotlinx.coroutines.CancellationException
 
@@ -18,10 +19,24 @@ sealed interface PinWidgetResult {
 /** Asks the launcher to pin a widget to the Home screen (AppWidgetManager.requestPinAppWidget). */
 class WidgetPinner(private val context: Context) {
 
-    suspend fun requestPin(category: WidgetCategory, size: WidgetSize): PinWidgetResult {
+    /**
+     * @param config per-widget configuration (e.g. the photos of an Image widget). It is shown in the
+     * launcher preview ([MyAppWidgetDefinition.preparePreview]) and, once the user confirms, handed to
+     * [MyAppWidgetDefinition.onPinned] with the id of the new widget.
+     */
+    suspend fun requestPin(
+        category: WidgetCategory,
+        size: WidgetSize,
+        config: Bundle? = null,
+    ): PinWidgetResult {
         val provider = WidgetRegistry.providerFor(category, size) ?: return PinWidgetResult.Unavailable
         val manager = GlanceAppWidgetManager(context)
-        val successCallback = WidgetPinnedReceiver.successCallback(context)
+        val successCallback = WidgetPinnedReceiver.successCallback(context, category, config)
+
+        if (config != null) {
+            runCatching { WidgetRegistry.definitionFor(category)?.preparePreview(context, config) }
+                .onFailure { if (it is CancellationException) throw it }
+        }
 
         val requested = try {
             manager.requestPinGlanceAppWidget(

@@ -177,6 +177,9 @@ dependencies {
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.work.runtime.ktx)
 
+    // Image widget editor: background color picker
+    implementation(libs.colorpicker.compose)
+
     // Lottie Animation
     implementation(libs.lottie.animation)
 

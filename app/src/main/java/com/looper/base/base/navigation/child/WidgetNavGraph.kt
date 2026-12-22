@@ -6,6 +6,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import com.looper.base.base.navigation.CropImageInput
+import com.looper.base.base.navigation.EditWidgetInput
 import com.looper.base.base.navigation.WidgetCategoriesInput
 import com.looper.base.base.navigation.WidgetCategoryDetailInput
 import com.looper.base.base.navigation.WeatherLocationInput
@@ -16,6 +18,7 @@ import com.looper.base.screen.widget.categories.WidgetCategoriesScreen
 import com.looper.base.screen.widget.detail.WidgetCategoryDetailScreen
 import com.looper.base.screen.widget.weather.WeatherLocationScreen
 import com.looper.base.screen.widget.worldclock.WorldClockCitiesScreen
+import com.looper.base.widget.core.WidgetCategory
 
 fun NavGraphBuilder.widgetNavGraph(navController: NavHostController) {
     composable<WidgetCategoriesInput> {
@@ -24,9 +27,14 @@ fun NavGraphBuilder.widgetNavGraph(navController: NavHostController) {
                 navController.popBackStackSingle<WidgetCategoriesInput>(currentRoute = WidgetCategoriesInput)
             },
             onCategoryClick = { category ->
-                navController.navigateSingle<WidgetCategoryDetailInput>(
-                    route = WidgetCategoryDetailInput(categoryKey = category.name),
-                )
+                if (category == WidgetCategory.Image) {
+                    // Image widgets are configured (photos, size, background) in their own editor.
+                    navController.navigateSingle<EditWidgetInput>(route = EditWidgetInput)
+                } else {
+                    navController.navigateSingle<WidgetCategoryDetailInput>(
+                        route = WidgetCategoryDetailInput(categoryKey = category.name),
+                    )
+                }
             },
         )
     }
@@ -69,4 +77,6 @@ fun NavDestination.isWidgetGalleryRoute(): Boolean =
     hasRoute<WidgetCategoriesInput>() ||
         hasRoute<WidgetCategoryDetailInput>() ||
         hasRoute<WorldClockCitiesInput>() ||
-        hasRoute<WeatherLocationInput>()
+        hasRoute<WeatherLocationInput>() ||
+        hasRoute<EditWidgetInput>() ||
+        hasRoute<CropImageInput>()
