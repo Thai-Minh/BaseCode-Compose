@@ -28,9 +28,12 @@ dependencyResolutionManagement {
             url = URI.create("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
         }
 
-        // GitHub Packages cho Ads-SDK
-        val username = providers.gradleProperty("ads_username").get()
-        val password = providers.gradleProperty("ads_password").get()
+        // GitHub Packages cho Ads-SDK & IAP-SDK.
+        // Credentials live in ~/.gradle/gradle.properties, never in the project's gradle.properties.
+        val username = providers.gradleProperty("ads_username").orNull
+            ?: error("Missing 'ads_username'. Add it to ~/.gradle/gradle.properties")
+        val password = providers.gradleProperty("ads_password").orNull
+            ?: error("Missing 'ads_password'. Add it to ~/.gradle/gradle.properties")
         maven {
             url = URI.create("https://maven.pkg.github.com/Thai-Minh/Ads-SDK")
             isAllowInsecureProtocol = true

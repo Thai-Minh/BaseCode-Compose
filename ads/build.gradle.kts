@@ -9,7 +9,7 @@ android {
     namespace = "com.looper.ads"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 0
+            minorApiLevel = 1
         }
     }
 
@@ -75,6 +75,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.process)
 
     implementation(libs.android.adsdk)
+    // The app calls LooperAds and the ad slots directly.
+    api(libs.android.ad.compose.wrapper)
     implementation(libs.android.adapter)
     implementation(libs.android.admob)
     implementation(libs.android.appopenad)
@@ -104,6 +106,10 @@ dependencies {
     implementation(libs.google.ads.mediation.inmobi)
     implementation(libs.google.ads.mediation.moloco)
     implementation(libs.google.ads.mediation.mintegral)
+
+    // CloudX: AdMob demand on the GMA Next-Gen SDK. Never add adapter-googlewaterfall next to it,
+    // the two Google SDK generations ship colliding classes.
+    implementation(libs.cloudx.ads.mediation.admob)
 
     implementation(libs.avLoadingIndicatorView)
 

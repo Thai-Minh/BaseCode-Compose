@@ -11,7 +11,6 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.looper.ads.AdsManager
 import com.looper.base.base.navigation.LanguageInput
 import com.looper.base.base.navigation.MyAppNavGraph
 import com.looper.base.base.navigation.OnBoardingInput
@@ -21,6 +20,7 @@ import com.looper.base.screen.dialog.DialogScreen
 import com.looper.base.screen.dialog.DialogState
 import com.looper.base.screen.dialog.LocalDialogState
 import com.looper.base.utils.NetworkManager
+import com.looper.wrapper.LooperAds
 import org.koin.compose.koinInject
 
 @Composable
@@ -89,5 +89,5 @@ private fun handleShowWelcomeBack(destination: NavDestination) {
             destination.hasRoute<OnBoardingInput>() ||
             destination.hasRoute<LanguageInput>()
 
-    AdsManager.handleTemporarilyAppOpenResumed(isEnable = !isIgnoreRoute)
+    LooperAds.setAppOpenAdEnabled(isEnabled = !isIgnoreRoute)
 }

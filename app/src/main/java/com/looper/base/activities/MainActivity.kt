@@ -24,11 +24,11 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.looper.ads.AppConsentManager
 import com.looper.base.base.ui.BaseActivity
 import com.looper.base.iap.ui.MainIAPActivity
 import com.looper.base.screen.MyApp
 import com.looper.base.ui.theme.BaseCodeComposeTheme
+import com.looper.wrapper.LooperAds
 
 class MainActivity : AppCompatActivity() {
 
@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         windowInsetsController.hide(WindowInsetsCompat.Type.navigationBars())
         windowInsetsController.isAppearanceLightStatusBars = false
 
-        AppConsentManager.gatherConsent(this)
+        LooperAds.gatherConsent(this)
 
         setContent {
             val controller = rememberNavController()

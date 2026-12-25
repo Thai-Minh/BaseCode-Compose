@@ -60,5 +60,11 @@ Thumbs.db
 .cxx
 local.properties
 
+# Signing keys and signed build outputs
+*.jks
+*.keystore
+/app/debug/
+/app/release/
+
 # AI Agents Guidelines
 AGENTS.md

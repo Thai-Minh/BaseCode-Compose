@@ -9,18 +9,20 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.looper.ads.AdsDataPreference
 import com.looper.base.MyApplication
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.IOException
 
@@ -58,9 +60,17 @@ val LanguageCode: Flow<String> = data.map { preferences ->
     preferences[LANGUAGE_CODE_KEY] ?: "en"
 }.distinctUntilChanged()
 
-fun updateLanguageCode(value: String) {
-    AdsDataPreference.langCodeAds = value
+/**
+ * Latest [LanguageCode] for readers that cannot suspend (the View-based ad dialogs). It is a
+ * read-only projection of the DataStore value, not a second copy that could be written.
+ */
+val CurrentLanguageCode: StateFlow<String> = LanguageCode.stateIn(
+    scope = storeScope,
+    started = SharingStarted.Eagerly,
+    initialValue = "en",
+)
 
+fun updateLanguageCode(value: String) {
     dataStoreWrite {
         dataStore.edit { settings ->
             settings[LANGUAGE_CODE_KEY] = value

@@ -7,14 +7,12 @@ package com.looper.base.iap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.looper.base.utils.firebase.FRRemoteConfig
-import org.koin.compose.koinInject
+import com.looper.wrapper.LooperAds
 
+/** true while ads may be shown: remote allows ads and the user is not premium (owned by LooperAds). */
 @Composable
 fun canShowIapAds(): Boolean {
-    val owner = koinInject<IAPOwner>()
-    val isPremium by owner.isPremium.collectAsStateWithLifecycle()
-    val review by FRRemoteConfig.fetchShowAdsWhenReview.collectAsStateWithLifecycle()
+    val isSupportAds by LooperAds.isSupportAdState.collectAsStateWithLifecycle()
 
-    return !isPremium && review == true
+    return isSupportAds
 }

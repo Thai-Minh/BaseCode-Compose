@@ -48,6 +48,8 @@ class NetworkManager(context: Context) {
         }
     }.distinctUntilChanged()
 
+    fun isCurrentlyConnected(): Boolean = checkInternet()
+
     private fun checkInternet(): Boolean {
         val network = connectivityManager.activeNetwork ?: return false
         val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false

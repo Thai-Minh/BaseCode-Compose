@@ -14,7 +14,7 @@ android {
     namespace = "com.looper.base"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 0
+            minorApiLevel = 1
         }
     }
 
@@ -35,9 +35,14 @@ android {
     signingConfigs {
         create("releaseKey") {
             storeFile = file("app_name_key.jks") // TODO: example livescorekey.jks
-            storePassword = System.getenv("LOOPER_PASSWORD")
+
+            // Read from the environment (CI) or ~/.gradle/gradle.properties; release signing fails if missing.
+            val keystorePassword = System.getenv("LOOPER_PASSWORD")
+                ?: providers.gradleProperty("LOOPER_PASSWORD").orNull
+
+            storePassword = keystorePassword
             keyAlias = "key0"
-            keyPassword = System.getenv("LOOPER_PASSWORD")
+            keyPassword = keystorePassword
         }
     }
 
@@ -55,8 +60,8 @@ android {
         }
 
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             signingConfig = signingConfigs.getByName("releaseKey")
 
             proguardFiles(

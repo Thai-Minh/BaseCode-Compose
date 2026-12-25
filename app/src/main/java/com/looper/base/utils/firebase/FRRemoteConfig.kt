@@ -3,16 +3,17 @@ package com.looper.base.utils.firebase
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.remoteConfig
-import com.looper.ads.AdsDataPreference.intersAutoCloseDelayMs
-import com.looper.ads.AdsDataPreference.intersSplashAllowAutoClose
-import com.looper.ads.safeResume
 import com.looper.base.BuildConfig
+import com.looper.base.utils.safeResume
+import com.looper.wrapper.LooperAds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.zip
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -30,7 +31,7 @@ data class NativeOnboardingFullAutoNextConfig(
 }
 
 object FRRemoteConfig {
-    private const val FETCH_ALL_CONFIGS_TIMEOUT_MS = 10_000L
+    const val FETCH_ALL_CONFIGS_TIMEOUT_MS = 10_000L
 
     private var job: Job? = null
 
@@ -46,6 +47,9 @@ object FRRemoteConfig {
     val listenerFinal = fetchAll.zip(fetchAds) { all, ads ->
         true
     }
+
+    /** Emits once the Remote Config fetch ended: true when it succeeded, false on failure / timeout. */
+    val remoteConfigReady: SharedFlow<Boolean> = fetchAll.asSharedFlow()
 
     var autoSelectDefaultLanguageMs = -1L
     var autoNextStepAfterApplyLanguageMs = -1L
@@ -136,8 +140,10 @@ object FRRemoteConfig {
             val allowAutoClose = jsonObject.optBoolean("allow_auto_close", false)
             val delayMS = jsonObject.optLong("auto_close_delay_ms", 5000L)
 
-            intersSplashAllowAutoClose = allowAutoClose
-            intersAutoCloseDelayMs = delayMS
+            LooperAds.setFullScreenAutoClose(
+                isEnabled = allowAutoClose,
+                delayMs = delayMS,
+            )
 
         } catch (e: Exception) {
             e.printStackTrace()

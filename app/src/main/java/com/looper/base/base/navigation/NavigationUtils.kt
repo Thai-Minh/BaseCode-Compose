@@ -8,8 +8,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.navOptions
-import com.looper.ads.helper.interstitial.InterstitialType
-import com.looper.ads.helper.interstitial.showInterstitialAd
+import com.looper.ads.fullscreen.interstitial.InterstitialAdType
+import com.looper.wrapper.LooperAds
 
 inline fun <reified T : Any> NavController.safeNavigate(
     activity: ComponentActivity,
@@ -51,7 +51,7 @@ inline fun <reified T : Any> NavController.safeNavigate(
     activity: ComponentActivity,
     route: T,
     showLoadingDialog: Boolean = true,
-    type: InterstitialType = InterstitialType.InApp,
+    type: InterstitialAdType = InterstitialAdType.InApp,
     ignoreShowAds: Boolean = false,
     noinline builder: NavOptionsBuilder.() -> Unit
 ) {
@@ -77,7 +77,7 @@ inline fun <reified T : Any> NavController.navigateFromSplash(
     safeNavigate(
         activity = activity,
         route = route,
-        type = InterstitialType.Splash,
+        type = InterstitialAdType.Splash,
         showLoadingDialog = false,
         ignoreShowAds = ignoreShowAds,
         builder = builder
@@ -91,7 +91,7 @@ fun NavController.navigateActivity(
     try {
         activity.withInterstitialAds(
             ignoreShowAds = false,
-            type = InterstitialType.Splash,
+            type = InterstitialAdType.Splash,
             showLoadingDialog = false
         ) {
             navigate()
@@ -161,7 +161,7 @@ fun <T : Any> NavController.sendBackResult(result: T, resultKey: String = "resul
 }
 
 fun ComponentActivity.withInterstitialAds(
-    type: InterstitialType = InterstitialType.InApp,
+    type: InterstitialAdType = InterstitialAdType.InApp,
     showLoadingDialog: Boolean = true,
     ignoreShowAds: Boolean,
     callback: (isShown: Boolean) -> Unit
@@ -171,9 +171,9 @@ fun ComponentActivity.withInterstitialAds(
         return
     }
 
-    showInterstitialAd(
+    LooperAds.showInterstitialAd(
         activity = this,
-        type = type,
+        placement = type,
         showLoadingDialog = showLoadingDialog,
         onLoadAdCallback = {
             if (it) return@showInterstitialAd
