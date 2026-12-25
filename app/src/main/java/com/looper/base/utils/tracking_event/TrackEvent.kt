@@ -4,8 +4,8 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.ParametersBuilder
 import com.google.firebase.analytics.logEvent
 import com.looper.base.MyApplication.Companion.instance
-import com.looper.iap.model.PackageType
-import com.looper.iap.model.StartIAPType
+import com.looper.iap.data.PackageType
+import com.looper.iap.data.StartIAPType
 
 object TrackEvent : ITrackEvent {
     private val firebaseAnalytics by lazy {

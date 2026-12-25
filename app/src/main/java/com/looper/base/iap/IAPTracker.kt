@@ -7,7 +7,7 @@ package com.looper.base.iap
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustEvent
 import com.adjust.sdk.AdjustPlayStoreSubscription
-import com.looper.iap.model.ProductDetailItem
+import com.looper.iap.data.ProductDetailItem
 import com.looper.iap.tracking.IapTracker
 import com.looper.iap.tracking.IapTrackingEvent
 import java.util.concurrent.ConcurrentHashMap

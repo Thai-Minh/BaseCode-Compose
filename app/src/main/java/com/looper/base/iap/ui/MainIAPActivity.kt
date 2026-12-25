@@ -58,9 +58,9 @@ import com.looper.base.iap.utils.finishActivityFadeOutAnimation
 import com.looper.base.iap.utils.setStartActivityFadeInAnimation
 import com.looper.base.screen.AppStateProvider
 import com.looper.base.ui.theme.BaseCodeComposeTheme
-import com.looper.iap.model.BillingState
-import com.looper.iap.model.ProductDetailItem
-import com.looper.iap.model.StartIAPType
+import com.looper.iap.data.BillingState
+import com.looper.iap.data.ProductDetailItem
+import com.looper.iap.data.StartIAPType
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.Locale

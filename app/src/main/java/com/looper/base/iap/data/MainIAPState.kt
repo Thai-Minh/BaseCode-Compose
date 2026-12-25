@@ -1,10 +1,10 @@
 package com.looper.base.iap.data
 
-import com.looper.iap.model.BillingState
-import com.looper.iap.model.ProductDetailItem
-import com.looper.iap.model.ProductIdentity
-import com.looper.iap.model.PurchaseResult
-import com.looper.iap.model.PurchaseStatus
+import com.looper.iap.data.BillingState
+import com.looper.iap.data.ProductDetailItem
+import com.looper.iap.data.ProductIdentity
+import com.looper.iap.data.PurchaseResult
+import com.looper.iap.data.PurchaseStatus
 
 data class MainIAPState(
     val billing: BillingState = BillingState.Loading,
@@ -20,7 +20,7 @@ data class MainIAPState(
         get() = if (useTrial) {
             products.firstOrNull()
         } else {
-            products.firstOrNull { item -> item.offerKind == com.looper.iap.model.OfferKind.BASE }
+            products.firstOrNull { item -> item.offerKind == com.looper.iap.data.OfferKind.BASE }
                 ?: products.firstOrNull()
         }
 

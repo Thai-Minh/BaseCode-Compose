@@ -12,7 +12,7 @@ import androidx.lifecycle.Observer
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import com.looper.base.R
-import com.looper.iap.BillingManagerImpl
+import com.looper.iap.manager.BillingManagerImpl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first

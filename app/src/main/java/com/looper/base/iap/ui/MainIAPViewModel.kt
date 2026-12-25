@@ -7,10 +7,10 @@ import androidx.lifecycle.viewModelScope
 import com.looper.base.iap.IAPOwner
 import com.looper.base.iap.data.IapActionResult
 import com.looper.base.iap.data.IapReadiness
-import com.looper.iap.BillingManagerImpl
-import com.looper.iap.model.BillingState
-import com.looper.iap.model.ProductDetailItem
-import com.looper.iap.model.StartIAPType
+import com.looper.iap.data.BillingState
+import com.looper.iap.data.ProductDetailItem
+import com.looper.iap.data.StartIAPType
+import com.looper.iap.manager.BillingManagerImpl
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

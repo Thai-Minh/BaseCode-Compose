@@ -4,12 +4,12 @@
 
 package com.looper.base.iap
 
-import com.looper.iap.catalog.IapCatalog
-import com.looper.iap.catalog.IapOfferConfig
-import com.looper.iap.catalog.IapPlanConfig
-import com.looper.iap.catalog.IapProductConfig
-import com.looper.iap.model.OfferKind
-import com.looper.iap.model.PackageType
+import com.looper.iap.data.IapCatalog
+import com.looper.iap.data.IapOfferConfig
+import com.looper.iap.data.IapPlanConfig
+import com.looper.iap.data.IapProductConfig
+import com.looper.iap.data.OfferKind
+import com.looper.iap.data.PackageType
 
 /** Recognition-only entries must never be exposed as offers available for purchase. */
 object RecognitionCatalog {

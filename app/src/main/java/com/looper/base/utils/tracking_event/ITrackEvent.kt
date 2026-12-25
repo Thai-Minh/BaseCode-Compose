@@ -1,7 +1,7 @@
 package com.looper.base.utils.tracking_event
 
-import com.looper.iap.model.PackageType
-import com.looper.iap.model.StartIAPType
+import com.looper.iap.data.PackageType
+import com.looper.iap.data.StartIAPType
 
 interface ITrackEvent {
     fun logSplashActivity()
