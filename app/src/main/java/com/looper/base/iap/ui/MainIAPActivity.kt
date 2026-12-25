@@ -4,9 +4,7 @@
 
 package com.looper.base.iap.ui
 
-import android.app.Activity.RESULT_OK
 import android.content.Context
-import com.looper.base.iap.data.MainIAPState
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
@@ -14,63 +12,38 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.addCallback
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextFieldDefaults.contentPadding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ViewCompositionStrategy
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import com.looper.base.MyApplication
-import com.looper.base.base.ui.BaseActivity
+import com.looper.base.BuildConfig
 import com.looper.base.base.ui.BaseActivity.Companion.IAP_SUCCESS
-import com.looper.base.databinding.ActivityMainIapBinding
-import com.looper.base.iap.utils.finishActivityFadeOutAnimation
-import com.looper.base.iap.utils.setStartActivityFadeInAnimation
+import com.looper.base.iap.finishActivityFadeOutAnimation
+import com.looper.base.iap.setStartActivityFadeInAnimation
 import com.looper.base.screen.AppStateProvider
+import com.looper.base.screen.dialog.DialogScreen
+import com.looper.base.screen.dialog.LocalDialogState
 import com.looper.base.ui.theme.BaseCodeComposeTheme
-import com.looper.iap.data.BillingState
-import com.looper.iap.data.ProductDetailItem
+import com.looper.base.utils.tracking_event.TrackEvent
+import com.looper.base.utils.tracking_event.data.EntryPoint
 import com.looper.iap.data.StartIAPType
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.Locale
-import kotlin.getValue
-import kotlin.jvm.java
 
-/** Hosts the SDK test UI while the application owns the shared billing manager. */
 class MainIAPActivity : AppCompatActivity() {
     private val viewModel: MainIAPViewModel by viewModel()
     private var startIapType = StartIAPType.Onboarding
+    private var entryPoint = EntryPoint.HomeNavigation
+    private var offerRewardedAdOnClose = false
 
     override fun attachBaseContext(newBase: Context?) {
         val languageCode = getLanguageCodeFromIntent(intent)
@@ -96,6 +69,14 @@ class MainIAPActivity : AppCompatActivity() {
         windowInsetsController.isAppearanceLightStatusBars = false
 
         initStartIapType()
+        viewModel.showPaywall(
+            id = intent.getStringExtra(EXTRA_PAYWALL_ID)
+                ?: if (startIapType == StartIAPType.Onboarding) {
+                    "onboarding"
+                } else {
+                    "in_app"
+                },
+        )
 
         onBackPressedDispatcher.addCallback(this) {
             finishWithIAPState(isSuccess = false)
@@ -104,6 +85,8 @@ class MainIAPActivity : AppCompatActivity() {
         setContent {
             AppStateProvider {
                 val state by viewModel.state.collectAsStateWithLifecycle()
+                val dialogState = LocalDialogState.current
+                val scope = rememberCoroutineScope()
 
                 LaunchedEffect(state.isPurchaseSuccessful) {
                     if (state.isPurchaseSuccessful) {
@@ -111,32 +94,71 @@ class MainIAPActivity : AppCompatActivity() {
                     }
                 }
 
+                fun closePaywall() {
+                    if (!offerRewardedAdOnClose) {
+                        finishWithIAPState(isSuccess = false)
+                        return
+                    }
+
+                    scope.launch {
+                        val shouldWatchRewardedAd = dialogState.showConfirmDismissIAPDialog()
+
+                        finishWithIAPState(
+                            isSuccess = false,
+                            shouldWatchRewardedAd = shouldWatchRewardedAd,
+                        )
+                    }
+                }
+
+                // Registered after the Activity's own back callback, so it takes priority and the
+                // system back asks the same question as the close button.
+                BackHandler(enabled = offerRewardedAdOnClose) {
+                    closePaywall()
+                }
+
                 BaseCodeComposeTheme {
-                    IapTestContent(
+                    MainIAPScreen(
                         state = state,
-                        onBuy = { item ->
+                        entryPoint = entryPoint,
+                        onClose = {
+                            closePaywall()
+                        },
+                        onBuyClick = {
                             viewModel.buy(
                                 activity = this@MainIAPActivity,
                                 startBuy = startIapType,
                             )
                         },
-                        onRestore = viewModel::restore,
-                        onReconnect = viewModel::reconnect,
-                        onDismiss = viewModel::dismiss,
-                        onClose = { finishWithIAPState(isSuccess = false) },
+                        onRetry = {
+                            viewModel.reconnect()
+                        },
                     )
+
+                    DialogScreen()
                 }
             }
         }
     }
 
-    fun finishWithIAPState(isSuccess: Boolean) {
+    fun finishWithIAPState(
+        isSuccess: Boolean,
+        shouldWatchRewardedAd: Boolean = false,
+    ) {
         if (isFinishing) {
             return
         }
 
-        val data = Intent().apply { putExtra(IAP_SUCCESS, isSuccess) }
+        val data = Intent().apply {
+            putExtra(IAP_SUCCESS, isSuccess)
+            putExtra(WATCH_REWARDED_AD, shouldWatchRewardedAd)
+        }
         setResult(RESULT_OK, data)
+
+        TrackEvent.logPayWallDismissed(
+            entrypoint = entryPoint,
+            paywallVersion = BuildConfig.VERSION_NAME
+        )
+
         finishActivityFadeOutAnimation()
     }
 
@@ -144,6 +166,13 @@ class MainIAPActivity : AppCompatActivity() {
         startIapType = intent?.getStringExtra(EXTRA_START_IAP_TYPE)
             ?.let { runCatching { StartIAPType.valueOf(it) }.getOrNull() }
             ?: StartIAPType.Onboarding
+
+        entryPoint = intent?.getStringExtra(ENTRY_POINT)
+            ?.let { runCatching { EntryPoint.valueOf(it) }.getOrNull() }
+            ?: EntryPoint.HomeNavigation
+
+        offerRewardedAdOnClose =
+            intent?.getBooleanExtra(EXTRA_OFFER_REWARDED_AD_ON_CLOSE, false) == true
     }
 
     private fun getLanguageCodeFromIntent(intent: Intent?): String? {
@@ -162,18 +191,30 @@ class MainIAPActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** Result extra: the user closed the paywall by choosing to watch a rewarded ad instead. */
+        const val WATCH_REWARDED_AD = "WATCH_REWARDED_AD"
+
+        private const val EXTRA_OFFER_REWARDED_AD_ON_CLOSE = "EXTRA_OFFER_REWARDED_AD_ON_CLOSE"
+        private const val EXTRA_PAYWALL_ID = "EXTRA_PAYWALL_ID"
         private const val EXTRA_START_IAP_TYPE = "EXTRA_START_IAP_TYPE"
         private const val LANGUAGE_CODE_KEY = "language_code_key"
+        private const val ENTRY_POINT = "ENTRY_POINT"
 
         fun start(
             activity: ComponentActivity,
             launcher: ActivityResultLauncher<Intent>,
             type: StartIAPType,
             languageCode: String? = null,
+            entryPoint: EntryPoint,
+            paywallId: String? = null,
+            offerRewardedAdOnClose: Boolean = false,
         ) {
             val intent = Intent(activity, MainIAPActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 putExtra(EXTRA_START_IAP_TYPE, type.name)
+                putExtra(ENTRY_POINT, entryPoint.name)
+                putExtra(EXTRA_PAYWALL_ID, paywallId)
+                putExtra(EXTRA_OFFER_REWARDED_AD_ON_CLOSE, offerRewardedAdOnClose)
 
                 languageCode?.let {
                     putExtra(LANGUAGE_CODE_KEY, it)
@@ -183,68 +224,5 @@ class MainIAPActivity : AppCompatActivity() {
             launcher.launch(intent)
             activity.setStartActivityFadeInAnimation()
         }
-    }
-}
-
-@Composable
-fun IapTestContent(
-    state: MainIAPState,
-    onBuy: (ProductDetailItem) -> Unit,
-    onRestore: () -> Unit,
-    onReconnect: () -> Unit,
-    onDismiss: () -> Unit,
-    onClose: () -> Unit,
-) {
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(all = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        item {
-            Text("IAP test • AI Photo Editor", style = MaterialTheme.typography.headlineMedium)
-            Text(if (state.premium) "Premium active (test-only, not server-verified)" else "Premium inactive")
-            Text("TEST ONLY: Play purchases may incur real charges. Configure products for com.cubstudio.aiphotoeditor.photoenhance; never ship without server verification.")
-        }
-        item {
-            when {
-                state.billing == BillingState.Loading -> CircularProgressIndicator()
-                state.billing == BillingState.Error -> Text("Unable to load products. Try reconnecting.")
-                state.products.isEmpty() -> Text("No Play products available for this app/account.")
-            }
-        }
-        items(state.products, key = { it.packageType.key }) { product ->
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(product.packageType.key, style = MaterialTheme.typography.titleLarge)
-                    Text(product.priceStr.ifBlank { "Price unavailable" })
-                    Button(
-                        onClick = { onBuy(product) },
-                        enabled = !state.busy && state.billing == BillingState.Success &&
-                                product.priceStr.isNotBlank() &&
-                                product.subsOfferDetails?.pricingPhases?.pricingPhaseList?.isNotEmpty() == true &&
-                                !product.identity.offerToken.isNullOrBlank(),
-                    ) { Text("Buy") }
-                }
-            }
-        }
-        item {
-            if (state.pending != null) {
-                Text("Waiting for Play payment…")
-            }
-            TextButton(onClick = onRestore, enabled = !state.busy && state.billing == BillingState.Success) {
-                Text(if (state.restoring) "Restoring…" else "Restore purchases")
-            }
-            TextButton(onClick = onReconnect, enabled = !state.busy) { Text("Reconnect") }
-            TextButton(onClick = onClose) { Text(text = "Close") }
-        }
-    }
-    state.message?.let { message ->
-        AlertDialog(
-            onDismissRequest = onDismiss,
-            title = { Text("Play Billing test") },
-            text = { Text(message) },
-            confirmButton = { TextButton(onClick = onDismiss) { Text("OK") } },
-        )
     }
 }

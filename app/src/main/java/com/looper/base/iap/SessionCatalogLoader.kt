@@ -8,7 +8,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
-import org.json.JSONException
+import com.looper.iap.config.json.IapJsonParser
+import com.looper.iap.data.IapCatalog
 
 interface SubscriptionConfigSource {
     /** Await the existing shared fetch, then read activated values even if activation returned false. */
@@ -22,7 +23,7 @@ interface SubscriptionConfigSource {
 enum class CatalogOrigin { Activated, LastKnownGood, Default }
 
 data class SessionCatalog(
-    val selection: SubscriptionSelection,
+    val catalog: IapCatalog,
     val origin: CatalogOrigin,
 )
 
@@ -31,8 +32,8 @@ class SessionCatalogLoader(
     private val source: SubscriptionConfigSource,
     private val defaultPayload: String,
     private val onFallback: (String) -> Unit,
-    private val parse: (String) -> SubscriptionSelection = { json ->
-        SubscriptionCatalogParser.parse(json = json)
+    private val parse: (String) -> IapCatalog = { json ->
+        IapJsonParser.parseCatalog(catalogJson = json).getOrThrow()
     },
     private val remoteTimeoutMillis: Long = 5_000L,
 ) {
@@ -59,7 +60,7 @@ class SessionCatalogLoader(
             }
 
             return@withLock freeze(
-                selection = remoteSelection,
+                catalog = remoteSelection,
                 origin = CatalogOrigin.Activated,
             )
         }
@@ -77,7 +78,7 @@ class SessionCatalogLoader(
 
         if (cachedSelection != null) {
             return@withLock freeze(
-                selection = cachedSelection,
+                catalog = cachedSelection,
                 origin = CatalogOrigin.LastKnownGood,
             )
         }
@@ -85,7 +86,7 @@ class SessionCatalogLoader(
         onFallback("No validated cached IAP catalog; using explicitly supplied default")
 
         freeze(
-            selection = parse(defaultPayload),
+            catalog = parse(defaultPayload),
             origin = CatalogOrigin.Default,
         )
     }
@@ -103,21 +104,20 @@ class SessionCatalogLoader(
         }
     }
 
-    private fun validated(payload: String): SubscriptionSelection? {
+    private fun validated(payload: String): IapCatalog? {
         return try {
             parse(payload)
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: IllegalArgumentException) {
-            null
-        } catch (exception: JSONException) {
+            onFallback("Invalid IAP catalog: ${exception.message}")
             null
         }
     }
 
-    private fun freeze(selection: SubscriptionSelection, origin: CatalogOrigin): SessionCatalog {
+    private fun freeze(catalog: IapCatalog, origin: CatalogOrigin): SessionCatalog {
         val snapshot = SessionCatalog(
-            selection = selection,
+            catalog = catalog,
             origin = origin,
         )
         frozen = snapshot

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Unlock Control\nCenter Pro</string>
+    <string name="start_day_free_trial">Start %s-Day Free Trial</string>
+    <string name="_continue">Continue</string>
+    <string name="day_free_trial">%s-day free trial</string>
+    <string name="then">Then %s / %s</string>
+    <string name="free_trial">Free trial</string>
+    <string name="save">Save %s%%</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s days free. Auto-renews. Cancel anytime.</string>
+    <string name="first_auto_renews_cancel_anytime">First %s %s. Auto-renews. Cancel anytime.</string>
+    <string name="auto_renews_cancel_anytime">%s / %s. Auto-renews. Cancel anytime.</string>
+    <string name="terms_of_use">Terms of Use</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="try_again">Try again</string>
+    <string name="week">week</string>
+    <string name="weekly_premium">Weekly Premium</string>
+    <string name="auto_renews_weekly">Auto-renews weekly</string>
+    <string name="first_week">first week</string>
+    <string name="month">month</string>
+    <string name="monthly_premium">Monthly Premium</string>
+    <string name="auto_renews_monthly">Auto-renews monthly</string>
+    <string name="first_month">first month</string>
+    <string name="year">year</string>
+    <string name="yearly_premium">Yearly Premium</string>
+    <string name="auto_renews_yearly">Auto-renews yearly</string>
+    <string name="first_year">first year</string>
+    <string name="all_language">All languages</string>
+    <string name="custom_widgets">Custom Widgets</string>
+    <string name="no_ads">No Ads</string>
+    <string name="unlock_this_feature">Unlock This Feature</string>
+    <string name="watch_ads_to_unlock_this_feature">Watch ads to unlock this feature</string>
+    <string name="watch_ads">Watch ads</string>
+    <string name="maybe_later">Maybe later</string>
+</resources>

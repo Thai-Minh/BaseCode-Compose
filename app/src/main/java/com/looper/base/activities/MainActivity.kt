@@ -1,10 +1,8 @@
 package com.looper.base.activities
 
-import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -15,6 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -22,31 +22,21 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.looper.base.base.ui.BaseActivity
-import com.looper.base.iap.ui.MainIAPActivity
+import com.looper.base.base.navigation.SplashInput
+import com.looper.base.iap.ui.rememberIapLauncher
 import com.looper.base.screen.MyApp
 import com.looper.base.ui.theme.BaseCodeComposeTheme
+import com.looper.base.utils.tracking_event.data.EntryPoint
 import com.looper.wrapper.LooperAds
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
     lateinit var navController: NavHostController
-
-    private val iapLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult(),
-    ) { result ->
-        val purchased = result.resultCode == RESULT_OK &&
-            result.data?.getBooleanExtra(BaseActivity.IAP_SUCCESS, false) == true
-
-        // Test feedback only. The SDK's entitlement flow remains the source of truth.
-        Toast.makeText(
-            this,
-            if (purchased) "IAP test: purchase reported (not server-verified)." else "IAP test closed without a new purchase.",
-            Toast.LENGTH_SHORT,
-        ).show()
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,20 +66,36 @@ class MainActivity : AppCompatActivity() {
                 ) {
                     MyApp(navController = navController)
 
-                    Button(
-                        onClick = {
-                            iapLauncher.launch(
-                                Intent(
-                                    this@MainActivity,
-                                    MainIAPActivity::class.java
-                                )
-                            )
-                        },
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(16.dp),
-                    ) {
-                        Text("IAP test")
+                    val currentBackStackEntry by controller.currentBackStackEntryAsState()
+                    val isSplash = currentBackStackEntry?.destination?.hasRoute<SplashInput>() ?: true
+
+                    val iapLauncher = rememberIapLauncher()
+                    val coroutineScope = rememberCoroutineScope()
+
+                    // Test entry only: keep it off the splash so it never covers SplashNoInternet.
+                    if (!isSplash) {
+                        Button(
+                            onClick = {
+                                coroutineScope.launch {
+                                    val result = iapLauncher.launch(
+                                        entryPoint = EntryPoint.HomeNavigation,
+                                        offerRewardedAdOnClose = true,
+                                    )
+
+                                    // Test feedback only. The SDK's entitlement flow remains the source of truth.
+                                    Toast.makeText(
+                                        this@MainActivity,
+                                        "IAP test result: $result",
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                            },
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .padding(16.dp),
+                        ) {
+                            Text("IAP test")
+                        }
                     }
                 }
             }

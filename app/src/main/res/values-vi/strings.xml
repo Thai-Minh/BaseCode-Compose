@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Mở khóa Control Center Pro</string>
+    <string name="start_day_free_trial">Bắt đầu dùng thử miễn phí %s ngày</string>
+    <string name="_continue">Tiếp tục</string>
+    <string name="day_free_trial">Dùng thử miễn phí %s ngày</string>
+    <string name="then">Sau đó %s / %s</string>
+    <string name="free_trial">Dùng thử miễn phí</string>
+    <string name="save">Tiết kiệm %s%%</string>
+    <string name="days_free_auto_renews_cancel_anytime">Miễn phí %s ngày. Tự động gia hạn. Hủy bất cứ lúc nào.</string>
+    <string name="first_auto_renews_cancel_anytime">%s %s đầu tiên. Tự động gia hạn. Hủy bất cứ lúc nào.</string>
+    <string name="auto_renews_cancel_anytime">%s / %s. Tự động gia hạn. Hủy bất cứ lúc nào.</string>
+    <string name="terms_of_use">Điều khoản sử dụng</string>
+    <string name="privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="try_again">Thử lại</string>
+    <string name="week">tuần</string>
+    <string name="weekly_premium">Premium hàng tuần</string>
+    <string name="auto_renews_weekly">Tự động gia hạn hàng tuần</string>
+    <string name="first_week">tuần đầu tiên</string>
+    <string name="month">tháng</string>
+    <string name="monthly_premium">Premium hàng tháng</string>
+    <string name="auto_renews_monthly">Tự động gia hạn hàng tháng</string>
+    <string name="first_month">tháng đầu tiên</string>
+    <string name="year">năm</string>
+    <string name="yearly_premium">Premium hàng năm</string>
+    <string name="auto_renews_yearly">Tự động gia hạn hàng năm</string>
+    <string name="first_year">năm đầu tiên</string>
+    <string name="all_language">Tất cả ngôn ngữ</string>
+    <string name="custom_widgets">Widget tùy chỉnh</string>
+    <string name="no_ads">Không quảng cáo</string>
+    <string name="unlock_this_feature">Mở khóa tính năng này</string>
+    <string name="watch_ads_to_unlock_this_feature">Xem quảng cáo để mở khóa tính năng này</string>
+    <string name="watch_ads">Xem quảng cáo</string>
+    <string name="maybe_later">Để sau</string>
+</resources>

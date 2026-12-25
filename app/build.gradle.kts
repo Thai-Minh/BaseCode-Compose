@@ -20,7 +20,9 @@ android {
 
     defaultConfig {
         // applicationId = "com.looper.base"
-        applicationId = "com.ezla.cleaner.aiclean.ezp"
+        // applicationId = "com.ezla.cleaner.aiclean.ezp"
+        // TEST ONLY: Control Center's id so its google-services.json and Play IAP products apply.
+        applicationId = "com.origo.controlcenter.widgets"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

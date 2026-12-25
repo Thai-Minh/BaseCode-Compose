@@ -7,6 +7,7 @@ package com.looper.base.iap
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustEvent
 import com.adjust.sdk.AdjustPlayStoreSubscription
+import com.looper.base.tracking.ADJUST_PURCHASE
 import com.looper.iap.data.ProductDetailItem
 import com.looper.iap.tracking.IapTracker
 import com.looper.iap.tracking.IapTrackingEvent
@@ -14,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Only track a user-initiated purchase with its actual first phase, never a guessed renewal price. */
 class IAPTracker(
-    private val eventTokensByProduct: Map<String, String> = emptyMap(),
+    private val purchaseEventToken: String = ADJUST_PURCHASE,
 ) : IapTracker {
     private val selectedItems = ConcurrentHashMap<String, ProductDetailItem>()
     private val trackedTokens = ConcurrentHashMap.newKeySet<String>()
@@ -43,10 +44,12 @@ class IAPTracker(
         }
         Adjust.trackPlayStoreSubscription(subscription)
 
-        // Existing client tokens are empty TODO values. Never invent or submit an empty token.
-        val token = eventTokensByProduct[event.identity.productId]?.takeIf { value -> value.isNotBlank() }
-            ?: return
-        val adjustEvent = AdjustEvent(token).apply {
+        // Skip until a real Adjust event token is configured. Never submit an empty token.
+        if (purchaseEventToken.isBlank()) {
+            return
+        }
+
+        val adjustEvent = AdjustEvent(purchaseEventToken).apply {
             setRevenue(phase.priceAmountMicros.toDouble() / 1_000_000.0, phase.priceCurrencyCode)
             setOrderId(event.orderId)
         }

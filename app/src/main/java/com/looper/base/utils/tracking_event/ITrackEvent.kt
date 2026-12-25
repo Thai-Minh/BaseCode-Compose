@@ -1,5 +1,6 @@
 package com.looper.base.utils.tracking_event
 
+import com.looper.base.utils.tracking_event.data.EntryPoint
 import com.looper.iap.data.PackageType
 import com.looper.iap.data.StartIAPType
 
@@ -37,4 +38,26 @@ interface ITrackEvent {
     fun logBuyTrialSuccess()
 
     fun logNotPaymentTrial()
+
+    fun logPayWallViewed(
+        entrypoint: EntryPoint,
+        paywallVersion: String,
+        productId: String,
+        trialAvailable: Boolean,
+        saleAvailable: Boolean
+    )
+
+    fun logPayWallCTATapped(
+        entrypoint: EntryPoint,
+        paywallVersion: String,
+        productId: String,
+        offerType: String,
+        trialDays: Int,
+        discountPct: Int
+    )
+
+    fun logPayWallDismissed(
+        entrypoint: EntryPoint,
+        paywallVersion: String,
+    )
 }

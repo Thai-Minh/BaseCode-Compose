@@ -5,6 +5,7 @@ import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import com.looper.base.screen.dialog.child.NoInternetDialog
+import com.looper.base.screen.dialog.child.UnlockThisFeatureDialog
 
 @Composable
 fun DialogScreen() {
@@ -20,6 +21,18 @@ fun DialogScreen() {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 context.startActivity(intent)
+            }
+        )
+    }
+
+    val showConfirmDismissIAPDialog = dialogState.showConfirmDismissIAPDialog
+    if (showConfirmDismissIAPDialog) {
+        UnlockThisFeatureDialog(
+            onWatchAdsClick = {
+                dialogState.dismissConfirmDismissIAPDialog(result = true)
+            },
+            onDismiss = {
+                dialogState.dismissConfirmDismissIAPDialog(result = false)
             }
         )
     }

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Control\nCenter Pro’nun Kilidini Aç</string>
+    <string name="start_day_free_trial">%s Günlük Ücretsiz Denemeyi Başlat</string>
+    <string name="_continue">Devam Et</string>
+    <string name="day_free_trial">%s günlük ücretsiz deneme</string>
+    <string name="then">Ardından %s / %s</string>
+    <string name="free_trial">Ücretsiz deneme</string>
+    <string name="save">%s%% tasarruf edin</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s gün ücretsiz. Otomatik yenilenir. İstediğiniz zaman iptal edin.</string>
+    <string name="first_auto_renews_cancel_anytime">İlk %s %s. Otomatik yenilenir. İstediğiniz zaman iptal edin.</string>
+    <string name="auto_renews_cancel_anytime">%s / %s. Otomatik yenilenir. İstediğiniz zaman iptal edin.</string>
+    <string name="terms_of_use">Kullanım Koşulları</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="try_again">Tekrar dene</string>
+    <string name="week">hafta</string>
+    <string name="weekly_premium">Haftalık Premium</string>
+    <string name="auto_renews_weekly">Haftalık olarak otomatik yenilenir</string>
+    <string name="first_week">ilk hafta</string>
+    <string name="month">ay</string>
+    <string name="monthly_premium">Aylık Premium</string>
+    <string name="auto_renews_monthly">Aylık olarak otomatik yenilenir</string>
+    <string name="first_month">ilk ay</string>
+    <string name="year">yıl</string>
+    <string name="yearly_premium">Yıllık Premium</string>
+    <string name="auto_renews_yearly">Yıllık olarak otomatik yenilenir</string>
+    <string name="first_year">ilk yıl</string>
+    <string name="all_language">Tüm diller</string>
+    <string name="custom_widgets">Özel Araçlar</string>
+    <string name="no_ads">Reklamsız</string>
+    <string name="unlock_this_feature">Bu Özelliğin Kilidini Aç</string>
+    <string name="watch_ads_to_unlock_this_feature">Bu özelliğin kilidini açmak için reklam izle</string>
+    <string name="watch_ads">Reklam izle</string>
+    <string name="maybe_later">Belki daha sonra</string>
+</resources>

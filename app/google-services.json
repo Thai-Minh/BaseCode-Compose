@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "953296023838",
-    "project_id": "og---ai-cleaner---g1",
-    "storage_bucket": "og---ai-cleaner---g1.firebasestorage.app"
+    "project_number": "849077215324",
+    "project_id": "og---control-center---g1",
+    "storage_bucket": "og---control-center---g1.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:953296023838:android:a64cdec3faede825b9590f",
+        "mobilesdk_app_id": "1:849077215324:android:349944f37ed8bf1fd8c699",
         "android_client_info": {
-          "package_name": "com.ezla.cleaner.aiclean.ezp"
+          "package_name": "com.origo.controlcenter.widgets"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCgkfMzs_bXgS7WE6R-H2mHl2kXA3g7Cmc"
+          "current_key": "AIzaSyBQGN-sOlSLb8ea-y5p4fAgfgqr916Ooss"
         }
       ],
       "services": {

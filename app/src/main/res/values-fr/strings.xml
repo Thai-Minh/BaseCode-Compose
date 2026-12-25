@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Déverrouillez Control\nCenter Pro</string>
+    <string name="start_day_free_trial">Commencer l’essai gratuit de %s jours</string>
+    <string name="_continue">Continuer</string>
+    <string name="day_free_trial">Essai gratuit de %s jours</string>
+    <string name="then">Puis %s / %s</string>
+    <string name="free_trial">Essai gratuit</string>
+    <string name="save">Économisez %s%%</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s jours gratuits. Renouvellement automatique. Annulez à tout moment.</string>
+    <string name="first_auto_renews_cancel_anytime">Premiers %s %s. Renouvellement automatique. Annulez à tout moment.</string>
+    <string name="auto_renews_cancel_anytime">%s / %s. Renouvellement automatique. Annulez à tout moment.</string>
+    <string name="terms_of_use">Conditions d’utilisation</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="try_again">Réessayer</string>
+    <string name="week">semaine</string>
+    <string name="weekly_premium">Premium hebdomadaire</string>
+    <string name="auto_renews_weekly">Renouvellement automatique chaque semaine</string>
+    <string name="first_week">première semaine</string>
+    <string name="month">mois</string>
+    <string name="monthly_premium">Premium mensuel</string>
+    <string name="auto_renews_monthly">Renouvellement automatique chaque mois</string>
+    <string name="first_month">premier mois</string>
+    <string name="year">an</string>
+    <string name="yearly_premium">Premium annuel</string>
+    <string name="auto_renews_yearly">Renouvellement automatique chaque année</string>
+    <string name="first_year">première année</string>
+    <string name="all_language">Toutes les langues</string>
+    <string name="custom_widgets">Widgets personnalisés</string>
+    <string name="no_ads">Sans publicité</string>
+    <string name="unlock_this_feature">Débloquer cette fonctionnalité</string>
+    <string name="watch_ads_to_unlock_this_feature">Regardez des publicités pour débloquer cette fonctionnalité</string>
+    <string name="watch_ads">Regarder des publicités</string>
+    <string name="maybe_later">Peut-être plus tard</string>
+</resources>

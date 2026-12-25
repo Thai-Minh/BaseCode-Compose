@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Control Center\nProを解除</string>
+    <string name="start_day_free_trial">%s日間の無料トライアルを開始</string>
+    <string name="_continue">続行</string>
+    <string name="day_free_trial">%s日間無料トライアル</string>
+    <string name="then">その後 %s / %s</string>
+    <string name="free_trial">無料トライアル</string>
+    <string name="save">%s%%お得</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s日間無料。自動更新。いつでもキャンセル可能。</string>
+    <string name="first_auto_renews_cancel_anytime">最初の%s %s。自動更新。いつでもキャンセル可能。</string>
+    <string name="auto_renews_cancel_anytime">%s / %s。自動更新。いつでもキャンセル可能。</string>
+    <string name="terms_of_use">利用規約</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="try_again">再試行</string>
+    <string name="week">週</string>
+    <string name="weekly_premium">週額プレミアム</string>
+    <string name="auto_renews_weekly">毎週自動更新</string>
+    <string name="first_week">最初の週</string>
+    <string name="month">月</string>
+    <string name="monthly_premium">月額プレミアム</string>
+    <string name="auto_renews_monthly">毎月自動更新</string>
+    <string name="first_month">最初の月</string>
+    <string name="year">年</string>
+    <string name="yearly_premium">年額プレミアム</string>
+    <string name="auto_renews_yearly">毎年自動更新</string>
+    <string name="first_year">最初の年</string>
+    <string name="all_language">すべての言語</string>
+    <string name="custom_widgets">カスタムウィジェット</string>
+    <string name="no_ads">広告なし</string>
+    <string name="unlock_this_feature">この機能のロックを解除</string>
+    <string name="watch_ads_to_unlock_this_feature">広告を見てこの機能のロックを解除</string>
+    <string name="watch_ads">広告を見る</string>
+    <string name="maybe_later">あとで</string>
+</resources>

@@ -7,17 +7,26 @@ package com.looper.base.iap
 import android.app.Activity
 import android.content.Context
 import android.util.Log
+import com.looper.base.iap.data.DefaultPaywallConfig
 import com.looper.base.iap.data.IapActionResult
 import com.looper.base.iap.data.IapReadiness
 import com.looper.base.iap.data.IapSessionState
+import com.looper.iap.manager.BillingManagerImpl
+import com.looper.iap.manager.OrigoIapSdk
+import com.looper.iap.manager.observePaywall
+import com.looper.iap.paywall.PaywallConfig
+import com.looper.iap.paywall.PaywallState
+import com.looper.base.utils.firebase.FRRemoteConfig
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import com.looper.iap.data.BillingState
 import com.looper.iap.data.IapConfig
 import com.looper.iap.data.ProductDetailItem
 import com.looper.iap.data.PurchaseResult
 import com.looper.iap.data.PurchaseStatus
 import com.looper.iap.data.StartIAPType
-import com.looper.iap.manager.BillingManagerImpl
-import com.looper.iap.manager.OrigoIapSdk
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -43,7 +52,24 @@ class IAPOwner(
     private val tracker = IAPTracker()
     private var manager: BillingManagerImpl? = null
     private var initialization: Job? = null
-    private var selection: SubscriptionSelection? = null
+    private val paywallSessions = MutableStateFlow<PaywallSession?>(value = null)
+
+    private data class PaywallSession(
+        val manager: BillingManagerImpl,
+        val catalog: com.looper.iap.data.IapCatalog,
+        val configurations: Map<String, PaywallConfig>,
+    )
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun observePaywall(id: String): Flow<PaywallState<ProductDetailItem>> =
+        paywallSessions.flatMapLatest { session ->
+            session?.manager?.observePaywall(
+                id = id,
+                catalog = session.catalog,
+                configurations = session.configurations,
+            )
+                ?: flowOf(value = PaywallState.Loading)
+        }
 
     val state: StateFlow<IapSessionState>
         field = MutableStateFlow(value = IapSessionState())
@@ -57,8 +83,6 @@ class IAPOwner(
     val purchaseEvents: SharedFlow<PurchaseResult>
         field = MutableSharedFlow(extraBufferCapacity = 1)
 
-    // Only ActivityResult callbacks for a completed paywall purchase add to this queue.
-    // Entitlement reconciliation and restores never enqueue a congratulations dialog.
     val pendingPurchaseSuccesses: StateFlow<Int>
         field = MutableStateFlow(value = 0)
 
@@ -79,26 +103,37 @@ class IAPOwner(
         initialization = scope.launch {
             try {
                 val session = catalogLoader.load()
-                selection = session.selection
+                val configurations = loadPaywalls()
                 state.update { current -> current.copy(readiness = IapReadiness.Connecting) }
 
-                val catalog = RecognitionCatalog.merge(selection = session.selection)
+                val queriedIds = session.catalog.queryProducts.map { product -> product.productId }
+                Log.i(
+                    "AppIapCatalog",
+                    "Session catalog source=${session.origin}, count=${queriedIds.size}, productIds=$queriedIds",
+                )
 
                 val sdk = OrigoIapSdk.create(
                     context = applicationContext,
                     config = IapConfig(
-                        catalog = catalog,
+                        catalog = session.catalog,
                         dataStoreName = "iap_v2",
                         tracker = tracker,
-                        // Never promote a legacy boolean or stale SDK cache into verified premium.
+                        // Do not promote a legacy boolean or stale SDK cache into premium.
                         cacheEntitlements = false,
                     ),
                 )
                 manager = sdk
+                paywallSessions.value = PaywallSession(
+                    manager = sdk,
+                    catalog = session.catalog,
+                    configurations = configurations,
+                )
                 observe(sdk = sdk)
             } catch (exception: CancellationException) {
                 throw exception
-            } catch (_: Exception) {
+            } catch (exception: Exception) {
+                Log.e("AppIapCatalog", "IAP initialization failed", exception)
+
                 state.update { current ->
                     current.copy(
                         readiness = IapReadiness.Unavailable,
@@ -107,6 +142,21 @@ class IAPOwner(
                 }
             }
         }
+    }
+
+    private suspend fun loadPaywalls(): Map<String, PaywallConfig> {
+        val payload = try {
+            withTimeoutOrNull(timeMillis = 5_000L) {
+                FRRemoteConfig.readActivatedPaywallsPayload()
+            }.orEmpty()
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            Log.w("AppIapCatalog", "Paywall config unavailable; using local defaults", exception)
+            ""
+        }
+
+        return DefaultPaywallConfig.merge(json = payload)
     }
 
     fun retry() {
@@ -166,17 +216,7 @@ class IAPOwner(
 
         scope.launch {
             sdk.productDetailItemsFlow.collect { items ->
-                val availableItems = items.orEmpty().map { item ->
-                    AvailablePaywallOffer(
-                        productId = item.identity.productId,
-                        basePlanId = item.identity.basePlanId,
-                        offerId = item.identity.offerId,
-                        item = item,
-                    )
-                }
-
-                products.value =
-                    selection?.selectAvailableOffers(available = availableItems).orEmpty()
+                products.value = items.orEmpty()
 
                 val availablePackages = products.value.map { item ->
                     "${item.packageType.key} (productId=${item.identity.productId}, " +
@@ -210,44 +250,67 @@ class IAPOwner(
                         )
                     }
 
-                    BillingState.Success -> reconcile(sdk = sdk)
+                    BillingState.Success -> onBillingReady(sdk = sdk)
                 }
             }
         }
     }
 
+    private fun onBillingReady(sdk: BillingManagerImpl) {
+        // The SDK reports Success only after it has queried owned purchases (iap-manager >= 1.0.9),
+        // so a second queryPurchases round-trip here would only add Play IPC load and timeouts.
+        isPremium.value = hasVerifiedPremium(sdk = sdk)
+
+        state.update { current ->
+            current.copy(
+                readiness = IapReadiness.Ready,
+                message = null,
+            )
+        }
+    }
+
     private suspend fun reconcile(sdk: BillingManagerImpl): IapActionResult =
         reconciliationMutex.withLock {
-            // SDK BillingState.Success does not propagate a failed automatic restore. Query explicitly.
-            val result = withTimeoutOrNull(timeMillis = 8_000L) { sdk.restorePurchases() }
+            val result = withTimeoutOrNull(timeMillis = RESTORE_TIMEOUT_MILLIS) { sdk.restorePurchases() }
             val purchases = result?.getOrNull()
 
-            if (purchases == null || purchases.any { purchase ->
-                    purchase.status == PurchaseStatus.Failed || purchase.status == PurchaseStatus.Unspecified
-                }) {
-                state.update { current ->
-                    current.copy(
-                        readiness = IapReadiness.Unavailable,
-                        message = "Could not reconcile purchases. Retry."
-                    )
-                }
+            // Only a failed query is a restore failure. The billing connection is still usable, so the
+            // paywall stays Ready and the user can simply retry the restore.
+            if (purchases == null) {
+                Log.w("AppIapCatalog", "Restore query failed or timed out", result?.exceptionOrNull())
 
                 return@withLock IapActionResult.Failed
             }
 
-            val active = sdk.entitlementStateFlow.value.sources.any { source ->
-                source.entitlementId == "premium" && source.verified
-            }
+            logIgnoredPurchases(purchases = purchases)
 
-            isPremium.value = active
-
-            state.update { current ->
-                current.copy(
-                    readiness = IapReadiness.Ready,
-                    message = null,
-                )
-            }
+            isPremium.value = hasVerifiedPremium(sdk = sdk)
 
             IapActionResult.Started
         }
+
+    private fun hasVerifiedPremium(sdk: BillingManagerImpl): Boolean =
+        sdk.entitlementStateFlow.value.sources.any { source ->
+            source.entitlementId == "premium" && source.verified
+        }
+
+    private fun logIgnoredPurchases(purchases: List<PurchaseResult>) {
+        // A single unusable purchase (e.g. a product no longer in the catalog, or a failed acknowledge)
+        // must not lock the whole store; valid purchases have already granted their entitlements.
+        val ignored = purchases.filter { purchase ->
+            purchase.status == PurchaseStatus.Failed || purchase.status == PurchaseStatus.Unspecified
+        }
+
+        if (ignored.isEmpty()) {
+            return
+        }
+
+        val reasons = ignored.map { purchase -> "${purchase.status}: ${purchase.message}" }
+        Log.w("AppIapCatalog", "Ignored ${ignored.size} purchase(s) without entitlement: $reasons")
+    }
+
+    private companion object {
+        // Play Billing already reports SERVICE_TIMEOUT itself; this only bounds a hung restore.
+        const val RESTORE_TIMEOUT_MILLIS = 20_000L
+    }
 }

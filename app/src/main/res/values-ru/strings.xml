@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Разблокировать\nControl Center Pro</string>
+    <string name="start_day_free_trial">Начать бесплатный пробный период на %s дней</string>
+    <string name="_continue">Продолжить</string>
+    <string name="day_free_trial">Бесплатный пробный период на %s дней</string>
+    <string name="then">Затем %s / %s</string>
+    <string name="free_trial">Бесплатный пробный период</string>
+    <string name="save">Сэкономьте %s%%</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s дней бесплатно. Автопродление. Отмена в любое время.</string>
+    <string name="first_auto_renews_cancel_anytime">Первые %s %s. Автопродление. Отмена в любое время.</string>
+    <string name="auto_renews_cancel_anytime">%s / %s. Автопродление. Отмена в любое время.</string>
+    <string name="terms_of_use">Условия использования</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="try_again">Повторить попытку</string>
+    <string name="week">неделя</string>
+    <string name="weekly_premium">Еженедельная подписка Premium</string>
+    <string name="auto_renews_weekly">Автопродление каждую неделю</string>
+    <string name="first_week">первая неделя</string>
+    <string name="month">месяц</string>
+    <string name="monthly_premium">Ежемесячная подписка Premium</string>
+    <string name="auto_renews_monthly">Автопродление каждый месяц</string>
+    <string name="first_month">первый месяц</string>
+    <string name="year">год</string>
+    <string name="yearly_premium">Ежегодная подписка Premium</string>
+    <string name="auto_renews_yearly">Автопродление каждый год</string>
+    <string name="first_year">первый год</string>
+    <string name="all_language">Все языки</string>
+    <string name="custom_widgets">Настраиваемые виджеты</string>
+    <string name="no_ads">Без рекламы</string>
+    <string name="unlock_this_feature">Разблокировать эту функцию</string>
+    <string name="watch_ads_to_unlock_this_feature">Посмотрите рекламу, чтобы разблокировать эту функцию</string>
+    <string name="watch_ads">Смотреть рекламу</string>
+    <string name="maybe_later">Может, позже</string>
+</resources>

@@ -127,6 +127,14 @@ object FRRemoteConfig {
         return Firebase.remoteConfig.getString("iap_subs_id")
     }
 
+    suspend fun readActivatedPaywallsPayload(): String {
+        fetchAllConfigs()
+        val sharedJob = synchronized(this) { job }
+        sharedJob?.join()
+
+        return Firebase.remoteConfig.getString("iap_paywalls")
+    }
+
     private fun fetchIntersSplashConfig(remoteConfig: FirebaseRemoteConfig) {
         val jsonConfig = remoteConfig.getString("interstitial_splash_config")
 

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Control Center\nPro अनलॉक करें</string>
+    <string name="start_day_free_trial">%s-दिन का मुफ़्त परीक्षण शुरू करें</string>
+    <string name="_continue">जारी रखें</string>
+    <string name="day_free_trial">%s-दिन का मुफ़्त परीक्षण</string>
+    <string name="then">फिर %s / %s</string>
+    <string name="free_trial">मुफ़्त परीक्षण</string>
+    <string name="save">%s%% बचाएँ</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s दिन मुफ़्त। अपने आप नवीनीकृत होता है। कभी भी रद्द करें।</string>
+    <string name="first_auto_renews_cancel_anytime">पहले %s %s। अपने आप नवीनीकृत होता है। कभी भी रद्द करें।</string>
+    <string name="auto_renews_cancel_anytime">%s / %s। अपने आप नवीनीकृत होता है। कभी भी रद्द करें।</string>
+    <string name="terms_of_use">उपयोग की शर्तें</string>
+    <string name="privacy_policy">निजता नीति</string>
+    <string name="try_again">फिर से कोशिश करें</string>
+    <string name="week">सप्ताह</string>
+    <string name="weekly_premium">साप्ताहिक प्रीमियम</string>
+    <string name="auto_renews_weekly">हर सप्ताह अपने आप नवीनीकृत</string>
+    <string name="first_week">पहला सप्ताह</string>
+    <string name="month">माह</string>
+    <string name="monthly_premium">मासिक प्रीमियम</string>
+    <string name="auto_renews_monthly">हर महीने अपने आप नवीनीकृत</string>
+    <string name="first_month">पहला महीना</string>
+    <string name="year">वर्ष</string>
+    <string name="yearly_premium">वार्षिक प्रीमियम</string>
+    <string name="auto_renews_yearly">हर वर्ष अपने आप नवीनीकृत</string>
+    <string name="first_year">पहला वर्ष</string>
+    <string name="all_language">सभी भाषाएँ</string>
+    <string name="custom_widgets">कस्टम विजेट</string>
+    <string name="no_ads">विज्ञापन नहीं</string>
+    <string name="unlock_this_feature">इस फ़ीचर को अनलॉक करें</string>
+    <string name="watch_ads_to_unlock_this_feature">इस फ़ीचर को अनलॉक करने के लिए विज्ञापन देखें</string>
+    <string name="watch_ads">विज्ञापन देखें</string>
+    <string name="maybe_later">शायद बाद में</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">کنٹرول سینٹر پرو کو اَن لاک کریں</string>
+    <string name="start_day_free_trial">%s دن کا مفت ٹرائل شروع کریں</string>
+    <string name="_continue">جاری رکھیں</string>
+    <string name="day_free_trial">%s دن کا مفت ٹرائل</string>
+    <string name="then">اس کے بعد %s / %s</string>
+    <string name="free_trial">مفت ٹرائل</string>
+    <string name="save">%s%% کی بچت کریں</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s دن مفت۔ خودکار تجدید۔ کسی بھی وقت منسوخ کریں۔</string>
+    <string name="first_auto_renews_cancel_anytime">پہلے %s %s۔ خودکار تجدید۔ کسی بھی وقت منسوخ کریں۔</string>
+    <string name="auto_renews_cancel_anytime">%s / %s۔ خودکار تجدید۔ کسی بھی وقت منسوخ کریں۔</string>
+    <string name="terms_of_use">استعمال کی شرائط</string>
+    <string name="privacy_policy">رازداری کی پالیسی</string>
+    <string name="try_again">دوبارہ کوشش کریں</string>
+    <string name="week">ہفتہ</string>
+    <string name="weekly_premium">ہفتہ وار پریمیم</string>
+    <string name="auto_renews_weekly">ہفتہ وار خودکار تجدید</string>
+    <string name="first_week">پہلا ہفتہ</string>
+    <string name="month">مہینہ</string>
+    <string name="monthly_premium">ماہانہ پریمیم</string>
+    <string name="auto_renews_monthly">ماہانہ خودکار تجدید</string>
+    <string name="first_month">پہلا مہینہ</string>
+    <string name="year">سال</string>
+    <string name="yearly_premium">سالانہ پریمیم</string>
+    <string name="auto_renews_yearly">سالانہ خودکار تجدید</string>
+    <string name="first_year">پہلا سال</string>
+    <string name="all_language">تمام زبانیں</string>
+    <string name="custom_widgets">حسبِ ضرورت ویجٹس</string>
+    <string name="no_ads">اشتہارات نہیں</string>
+    <string name="unlock_this_feature">اس فیچر کو ان لاک کریں</string>
+    <string name="watch_ads_to_unlock_this_feature">اس فیچر کو ان لاک کرنے کے لیے اشتہارات دیکھیں</string>
+    <string name="watch_ads">اشتہارات دیکھیں</string>
+    <string name="maybe_later">شاید بعد میں</string>
+</resources>

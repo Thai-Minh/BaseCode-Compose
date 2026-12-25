@@ -1,6 +1,16 @@
 package com.looper.base.utils
 
 import android.annotation.SuppressLint
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.keyframes
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.platform.LocalDensity
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -258,6 +268,69 @@ fun Modifier.advancedShadow(
             cornersRadius.toPx(),
             cornersRadius.toPx(),
             paint
+        )
+    }
+}
+
+fun Modifier.doubleStripeShimmer(
+    durationMillis: Int = 3500,       // Tổng chu kỳ lặp
+    sweepDurationMillis: Int = 2000,  // Thời gian vệt lướt qua nút (1.1s lướt, 1.5s nghỉ)
+    thinWidth: Dp = 3.dp,             // Độ dày vạch mảnh (bên trái)
+    gap: Dp = 3.5.dp,                 // Khoảng cách giữa 2 vạch
+    thickWidth: Dp = 14.dp,           // Độ dày vạch to (bên phải)
+    shimmerColor: Color = Color.White.copy(alpha = 0.28f) // Màu trắng sáng
+): Modifier = composed {
+    val transition = rememberInfiniteTransition(label = "double_stripe_shimmer")
+    val progress by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = keyframes {
+                this.durationMillis = durationMillis
+                0f at 0 using LinearEasing
+                1f at sweepDurationMillis using LinearEasing
+                1f at durationMillis
+            },
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "progress"
+    )
+
+    val density = LocalDensity.current
+    val thinWidthPx = with(density) { thinWidth.toPx() }
+    val gapPx = with(density) { gap.toPx() }
+    val thickWidthPx = with(density) { thickWidth.toPx() }
+    val stripePath = remember { Path() }
+
+    this.drawWithContent {
+        drawContent() // Vẽ nền và nội dung nút trước
+
+        val tilt = size.height * 0.38f // Độ nghiêng chéo (/)
+        val totalShimmerWidth = thinWidthPx + gapPx + thickWidthPx
+
+        // Điểm bắt đầu dịch chuyển từ mép trái qua mép phải màn hình
+        val startX = -totalShimmerWidth - tilt + (size.width + totalShimmerWidth + 2 * tilt) * progress
+
+        stripePath.reset()
+
+        // 1. Vẽ vạch mảnh bên trái
+        stripePath.moveTo(startX + tilt, 0f)
+        stripePath.lineTo(startX + tilt + thinWidthPx, 0f)
+        stripePath.lineTo(startX + thinWidthPx, size.height)
+        stripePath.lineTo(startX, size.height)
+        stripePath.close()
+
+        // 2. Vẽ vạch dày bên phải
+        val thickStartX = startX + thinWidthPx + gapPx
+        stripePath.moveTo(thickStartX + tilt, 0f)
+        stripePath.lineTo(thickStartX + tilt + thickWidthPx, 0f)
+        stripePath.lineTo(thickStartX + thickWidthPx, size.height)
+        stripePath.lineTo(thickStartX, size.height)
+        stripePath.close()
+
+        drawPath(
+            path = stripePath,
+            color = shimmerColor
         )
     }
 }

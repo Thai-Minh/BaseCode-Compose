@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">解锁 Control Center\nPro</string>
+    <string name="start_day_free_trial">开始 %s 天免费试用</string>
+    <string name="_continue">继续</string>
+    <string name="day_free_trial">%s 天免费试用</string>
+    <string name="then">之后 %s / %s</string>
+    <string name="free_trial">免费试用</string>
+    <string name="save">节省 %s%%</string>
+    <string name="days_free_auto_renews_cancel_anytime">免费 %s 天。自动续订。可随时取消。</string>
+    <string name="first_auto_renews_cancel_anytime">首个 %s %s。自动续订。可随时取消。</string>
+    <string name="auto_renews_cancel_anytime">%s / %s。自动续订。可随时取消。</string>
+    <string name="terms_of_use">使用条款</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="try_again">重试</string>
+    <string name="week">周</string>
+    <string name="weekly_premium">周度高级版</string>
+    <string name="auto_renews_weekly">每周自动续订</string>
+    <string name="first_week">第一周</string>
+    <string name="month">月</string>
+    <string name="monthly_premium">月度高级版</string>
+    <string name="auto_renews_monthly">每月自动续订</string>
+    <string name="first_month">第一个月</string>
+    <string name="year">年</string>
+    <string name="yearly_premium">年度高级版</string>
+    <string name="auto_renews_yearly">每年自动续订</string>
+    <string name="first_year">第一年</string>
+    <string name="all_language">所有语言</string>
+    <string name="custom_widgets">自定义小组件</string>
+    <string name="no_ads">无广告</string>
+    <string name="unlock_this_feature">解锁此功能</string>
+    <string name="watch_ads_to_unlock_this_feature">观看广告以解锁此功能</string>
+    <string name="watch_ads">观看广告</string>
+    <string name="maybe_later">以后再说</string>
+</resources>

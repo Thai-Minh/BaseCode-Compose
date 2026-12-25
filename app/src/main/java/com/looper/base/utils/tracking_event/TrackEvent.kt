@@ -4,6 +4,7 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.ParametersBuilder
 import com.google.firebase.analytics.logEvent
 import com.looper.base.MyApplication.Companion.instance
+import com.looper.base.utils.tracking_event.data.EntryPoint
 import com.looper.iap.data.PackageType
 import com.looper.iap.data.StartIAPType
 
@@ -134,6 +135,50 @@ object TrackEvent : ITrackEvent {
 
     override fun logNotPaymentTrial() {
         logEvent("not_buy_trial")
+    }
+
+    override fun logPayWallViewed(
+        entrypoint: EntryPoint,
+        paywallVersion: String,
+        productId: String,
+        trialAvailable: Boolean,
+        saleAvailable: Boolean
+    ) {
+        logEvent("paywall_viewed") {
+            param("entry_point", entrypoint.name)
+            param("paywall_version", paywallVersion)
+            param("product_id", productId)
+            param("trial_available", if (trialAvailable) "1" else "0")
+            param("sale_available", if (saleAvailable) "1" else "0")
+        }
+    }
+
+    override fun logPayWallCTATapped(
+        entrypoint: EntryPoint,
+        paywallVersion: String,
+        productId: String,
+        offerType: String,
+        trialDays: Int,
+        discountPct: Int
+    ) {
+        logEvent("paywall_cta_tapped") {
+            param("entry_point", entrypoint.name)
+            param("paywall_version", paywallVersion)
+            param("product_id", productId)
+            param("offer_type", offerType)
+            param("trial_days", trialDays.toString())
+            param("discount_pct", discountPct.toString())
+        }
+    }
+
+    override fun logPayWallDismissed(
+        entrypoint: EntryPoint,
+        paywallVersion: String
+    ) {
+        logEvent("paywall_dismissed") {
+            param("entry_point", entrypoint.name)
+            param("paywall_version", paywallVersion)
+        }
     }
 
     override fun logAdImpressionTaichi(currencyCode: String, valueMicros: Long) {

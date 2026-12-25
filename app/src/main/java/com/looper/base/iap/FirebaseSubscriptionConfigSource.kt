@@ -12,7 +12,7 @@ import kotlinx.coroutines.withContext
 /** Stores only validated configuration, never premium or purchase verification state. */
 class FirebaseSubscriptionConfigSource(context: Context) : SubscriptionConfigSource {
     private val preferences = context.applicationContext.getSharedPreferences(
-        "iap_v2_catalog",
+        "iap_catalog",
         Context.MODE_PRIVATE,
     )
 

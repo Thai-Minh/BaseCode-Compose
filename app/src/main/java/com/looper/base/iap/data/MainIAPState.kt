@@ -14,15 +14,12 @@ data class MainIAPState(
     val restoring: Boolean = false,
     val message: String? = null,
     val isPurchaseSuccessful: Boolean = false,
-    val useTrial: Boolean = true
 ) {
+    val finalItem: List<ProductDetailItem>
+        get() = products
+
     val selectedItem: ProductDetailItem?
-        get() = if (useTrial) {
-            products.firstOrNull()
-        } else {
-            products.firstOrNull { item -> item.offerKind == com.looper.iap.data.OfferKind.BASE }
-                ?: products.firstOrNull()
-        }
+        get() = products.singleOrNull()
 
     val busy: Boolean
         get() = (pending != null || restoring || billing == BillingState.Loading)
@@ -49,7 +46,7 @@ data class MainIAPState(
         }
 
         val message = when (result.status) {
-            PurchaseStatus.Purchased -> "Play reported a purchase. TEST ONLY: not server-verified."
+            PurchaseStatus.Purchased -> "Purchase completed with Google Play."
             PurchaseStatus.Pending -> "Payment pending. Restore after completion."
             PurchaseStatus.Cancelled -> "Purchase cancelled."
             PurchaseStatus.Failed -> "Purchase failed. Check Play account and connection."
@@ -65,4 +62,5 @@ data class MainIAPState(
             isPurchaseSuccessful = !restoring && result.status == PurchaseStatus.Purchased,
         )
     }
+
 }

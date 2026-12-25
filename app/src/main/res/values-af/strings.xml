@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Ontsluit Control\nCenter Pro</string>
+    <string name="start_day_free_trial">Begin %s-dae gratis proeflopie</string>
+    <string name="_continue">Gaan voort</string>
+    <string name="day_free_trial">%s-dae gratis proeflopie</string>
+    <string name="then">Dan %s / %s</string>
+    <string name="free_trial">Gratis proeflopie</string>
+    <string name="save">Bespaar %s%%</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s dae gratis. Hernu outomaties. Kanselleer enige tyd.</string>
+    <string name="first_auto_renews_cancel_anytime">Eerste %s %s. Hernu outomaties. Kanselleer enige tyd.</string>
+    <string name="auto_renews_cancel_anytime">%s / %s. Hernu outomaties. Kanselleer enige tyd.</string>
+    <string name="terms_of_use">Gebruiksvoorwaardes</string>
+    <string name="privacy_policy">Privaatheidsbeleid</string>
+    <string name="try_again">Probeer weer</string>
+    <string name="week">week</string>
+    <string name="weekly_premium">Weeklikse Premium</string>
+    <string name="auto_renews_weekly">Hernu weekliks outomaties</string>
+    <string name="first_week">eerste week</string>
+    <string name="month">maand</string>
+    <string name="monthly_premium">Maandelikse Premium</string>
+    <string name="auto_renews_monthly">Hernu maandeliks outomaties</string>
+    <string name="first_month">eerste maand</string>
+    <string name="year">jaar</string>
+    <string name="yearly_premium">Jaarlikse Premium</string>
+    <string name="auto_renews_yearly">Hernu jaarliks outomaties</string>
+    <string name="first_year">eerste jaar</string>
+    <string name="all_language">Alle tale</string>
+    <string name="custom_widgets">Pasgemaakte widgets</string>
+    <string name="no_ads">Geen advertensies</string>
+    <string name="unlock_this_feature">Ontsluit hierdie funksie</string>
+    <string name="watch_ads_to_unlock_this_feature">Kyk advertensies om hierdie funksie te ontsluit</string>
+    <string name="watch_ads">Kyk advertensies</string>
+    <string name="maybe_later">Miskien later</string>
+</resources>

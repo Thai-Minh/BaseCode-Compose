@@ -17,6 +17,10 @@ class DialogState {
     var showNoInternetDialog by mutableStateOf(false)
         private set
 
+    private val confirmDismissIAPDialogChannel = Channel<Boolean>()
+    var showConfirmDismissIAPDialog by mutableStateOf(false)
+        private set
+
     suspend fun showNoInternetDialog(): Boolean? {
         showNoInternetDialog = true
 
@@ -32,5 +36,22 @@ class DialogState {
         showNoInternetDialog = false
 
         noInternetDialogChannel.trySend(result)
+    }
+
+    suspend fun showConfirmDismissIAPDialog(): Boolean {
+        showConfirmDismissIAPDialog = true
+
+        return try {
+            confirmDismissIAPDialogChannel.receive()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
+        }
+    }
+
+    fun dismissConfirmDismissIAPDialog(result: Boolean) {
+        showConfirmDismissIAPDialog = false
+
+        confirmDismissIAPDialogChannel.trySend(result)
     }
 }

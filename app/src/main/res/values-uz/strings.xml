@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Control Center Pro qulfini ochish</string>
+    <string name="start_day_free_trial">%s kunlik bepul sinovni boshlash</string>
+    <string name="_continue">Davom etish</string>
+    <string name="day_free_trial">%s kunlik bepul sinov</string>
+    <string name="then">Keyin %s / %s</string>
+    <string name="free_trial">Bepul sinov</string>
+    <string name="save">%s%% tejang</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s kun bepul. Avtomatik uzaytiriladi. Istalgan vaqtda bekor qiling.</string>
+    <string name="first_auto_renews_cancel_anytime">Birinchi %s %s. Avtomatik uzaytiriladi. Istalgan vaqtda bekor qiling.</string>
+    <string name="auto_renews_cancel_anytime">%s / %s. Avtomatik uzaytiriladi. Istalgan vaqtda bekor qiling.</string>
+    <string name="terms_of_use">Foydalanish shartlari</string>
+    <string name="privacy_policy">Maxfiylik siyosati</string>
+    <string name="try_again">Qayta urinib ko‘ring</string>
+    <string name="week">hafta</string>
+    <string name="weekly_premium">Haftalik Premium</string>
+    <string name="auto_renews_weekly">Har hafta avtomatik uzaytiriladi</string>
+    <string name="first_week">birinchi hafta</string>
+    <string name="month">oy</string>
+    <string name="monthly_premium">Oylik Premium</string>
+    <string name="auto_renews_monthly">Har oy avtomatik uzaytiriladi</string>
+    <string name="first_month">birinchi oy</string>
+    <string name="year">yil</string>
+    <string name="yearly_premium">Yillik Premium</string>
+    <string name="auto_renews_yearly">Har yili avtomatik uzaytiriladi</string>
+    <string name="first_year">birinchi yil</string>
+    <string name="all_language">Barcha tillar</string>
+    <string name="custom_widgets">Maxsus vidjetlar</string>
+    <string name="no_ads">Reklamasiz</string>
+    <string name="unlock_this_feature">Ushbu funksiyani ochish</string>
+    <string name="watch_ads_to_unlock_this_feature">Ushbu funksiyani ochish uchun reklamalarni ko‘ring</string>
+    <string name="watch_ads">Reklamalarni ko‘rish</string>
+    <string name="maybe_later">Balki keyinroq</string>
+</resources>

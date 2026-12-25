@@ -12,3 +12,6 @@ val AppAdjustTokens = AdjustTokens(
     adImpressionEventToken = "", // TODO
     adsInitializedEventToken = "", // TODO
 )
+
+/** Adjust event token for a user-initiated subscription purchase (used by IAPTracker). */
+const val ADJUST_PURCHASE = "" // TODO

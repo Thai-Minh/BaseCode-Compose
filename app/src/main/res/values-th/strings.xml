@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">ปลดล็อก Control Center\nPro</string>
+    <string name="start_day_free_trial">เริ่มทดลองใช้ฟรี %s วัน</string>
+    <string name="_continue">ดำเนินการต่อ</string>
+    <string name="day_free_trial">ทดลองใช้ฟรี %s วัน</string>
+    <string name="then">จากนั้น %s / %s</string>
+    <string name="free_trial">ทดลองใช้ฟรี</string>
+    <string name="save">ประหยัด %s%%</string>
+    <string name="days_free_auto_renews_cancel_anytime">ฟรี %s วัน ต่ออายุอัตโนมัติ ยกเลิกได้ทุกเมื่อ</string>
+    <string name="first_auto_renews_cancel_anytime">%s %s แรก ต่ออายุอัตโนมัติ ยกเลิกได้ทุกเมื่อ</string>
+    <string name="auto_renews_cancel_anytime">%s / %s ต่ออายุอัตโนมัติ ยกเลิกได้ทุกเมื่อ</string>
+    <string name="terms_of_use">ข้อกำหนดการใช้งาน</string>
+    <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="try_again">ลองอีกครั้ง</string>
+    <string name="week">สัปดาห์</string>
+    <string name="weekly_premium">พรีเมียมรายสัปดาห์</string>
+    <string name="auto_renews_weekly">ต่ออายุอัตโนมัติทุกสัปดาห์</string>
+    <string name="first_week">สัปดาห์แรก</string>
+    <string name="month">เดือน</string>
+    <string name="monthly_premium">พรีเมียมรายเดือน</string>
+    <string name="auto_renews_monthly">ต่ออายุอัตโนมัติทุกเดือน</string>
+    <string name="first_month">เดือนแรก</string>
+    <string name="year">ปี</string>
+    <string name="yearly_premium">พรีเมียมรายปี</string>
+    <string name="auto_renews_yearly">ต่ออายุอัตโนมัติทุกปี</string>
+    <string name="first_year">ปีแรก</string>
+    <string name="all_language">ทุกภาษา</string>
+    <string name="custom_widgets">วิดเจ็ตแบบกำหนดเอง</string>
+    <string name="no_ads">ไม่มีโฆษณา</string>
+    <string name="unlock_this_feature">ปลดล็อกฟีเจอร์นี้</string>
+    <string name="watch_ads_to_unlock_this_feature">ดูโฆษณาเพื่อปลดล็อกฟีเจอร์นี้</string>
+    <string name="watch_ads">ดูโฆษณา</string>
+    <string name="maybe_later">ไว้ทีหลัง</string>
+</resources>

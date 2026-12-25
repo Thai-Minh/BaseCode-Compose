@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Created by: ThaiND
+-->
+
+<resources>
+    <!--Paywall (from Control Center)-->
+    <string name="unlock_control_center_pro">Buka Kunci Control Center\nPro</string>
+    <string name="start_day_free_trial">Mulakan Percubaan Percuma %s Hari</string>
+    <string name="_continue">Teruskan</string>
+    <string name="day_free_trial">percubaan percuma %s hari</string>
+    <string name="then">Kemudian %s / %s</string>
+    <string name="free_trial">Percubaan percuma</string>
+    <string name="save">Jimat %s%%</string>
+    <string name="days_free_auto_renews_cancel_anytime">%s hari percuma. Diperbaharui secara automatik. Batal pada bila-bila masa.</string>
+    <string name="first_auto_renews_cancel_anytime">%s %s pertama. Diperbaharui secara automatik. Batal pada bila-bila masa.</string>
+    <string name="auto_renews_cancel_anytime">%s / %s. Diperbaharui secara automatik. Batal pada bila-bila masa.</string>
+    <string name="terms_of_use">Terma Penggunaan</string>
+    <string name="privacy_policy">Dasar Privasi</string>
+    <string name="try_again">Cuba lagi</string>
+    <string name="week">minggu</string>
+    <string name="weekly_premium">Premium Mingguan</string>
+    <string name="auto_renews_weekly">Diperbaharui setiap minggu</string>
+    <string name="first_week">minggu pertama</string>
+    <string name="month">bulan</string>
+    <string name="monthly_premium">Premium Bulanan</string>
+    <string name="auto_renews_monthly">Diperbaharui setiap bulan</string>
+    <string name="first_month">bulan pertama</string>
+    <string name="year">tahun</string>
+    <string name="yearly_premium">Premium Tahunan</string>
+    <string name="auto_renews_yearly">Diperbaharui setiap tahun</string>
+    <string name="first_year">tahun pertama</string>
+    <string name="all_language">Semua bahasa</string>
+    <string name="custom_widgets">Widget Tersuai</string>
+    <string name="no_ads">Tiada Iklan</string>
+    <string name="unlock_this_feature">Buka Kunci Ciri Ini</string>
+    <string name="watch_ads_to_unlock_this_feature">Tonton iklan untuk membuka kunci ciri ini</string>
+    <string name="watch_ads">Tonton iklan</string>
+    <string name="maybe_later">Mungkin nanti</string>
+</resources>
